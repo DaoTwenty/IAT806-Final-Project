@@ -1,0 +1,20 @@
+{
+  "image": "ustka_harbour.png",
+  "width": 2356,
+  "height": 2545,
+  "bbox": [
+    16.851263,
+    54.57992,
+    16.857583,
+    54.583877
+  ],
+  "zoom": 19,
+  "metres_per_px": 0.173,
+  "tiles": "110/110",
+  "source": "https://tiles.openaerialmap.org/6a7a1150f5666efddf3322f0/0/6a7a1150f5666efddf3322f1/{z}/{x}/{y}",
+  "attribution": "Ziemowit Zabawa via OpenAerialMap",
+  "license": "CC-BY 4.0",
+  "title": "Budowa bazy operacyjno-serwisowej PGE Baltica w Ustce",
+  "role": "points",
+  "date": "2026-08-08"
+}

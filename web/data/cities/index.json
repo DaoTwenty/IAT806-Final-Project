@@ -1,0 +1,26 @@
+[
+ {
+  "id": "nyc",
+  "label": "New York",
+  "place": "East Village, Manhattan · around Tompkins Square Park",
+  "scanner": "sweep",
+  "credit": "Imagery: NYS ITS Geospatial Services, orthoimagery 2022-2025 (NYS public orthoimagery) · Streets, parks: © OpenStreetMap contributors · Objects: YOLO11-OBB (DOTA) · Land cover: SegFormer (LoveDA) · Edits: Stable Diffusion inpainting",
+  "edited": true
+ },
+ {
+  "id": "paris",
+  "label": "Paris",
+  "place": "Place Charles-de-Gaulle (Étoile) · twelve avenues",
+  "scanner": "orbit",
+  "credit": "Imagery: IGN, BD ORTHO (Licence Ouverte 2.0 (Etalab)) · Streets, parks: © OpenStreetMap contributors · Objects: YOLO11-OBB (DOTA) · Land cover: SegFormer (LoveDA) · Edits: Stable Diffusion inpainting",
+  "edited": false
+ },
+ {
+  "id": "barcelona",
+  "label": "Barcelona",
+  "place": "Eixample · Cerdà's grid",
+  "scanner": "sweep",
+  "credit": "Imagery: Institut Cartografic i Geologic de Catalunya (ICGC) (CC-BY 4.0) · Streets, parks: © OpenStreetMap contributors · Objects: YOLO11-OBB (DOTA) · Land cover: SegFormer (LoveDA) · Edits: Stable Diffusion inpainting",
+  "edited": false
+ }
+]

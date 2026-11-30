@@ -1,0 +1,44 @@
+{
+ "image": "nyc_east_village_edit.png",
+ "width": 3915,
+ "height": 3444,
+ "bbox": [
+  -73.987,
+  40.7225,
+  -73.9765,
+  40.7295
+ ],
+ "zoom": 19,
+ "metres_per_px": 0.2263,
+ "tiles": "224/224",
+ "source": "https://orthos.its.ny.gov/arcgis/rest/services/wms/Latest/MapServer/export?bbox={bbox}&bboxSR=3857&imageSR=3857&size=256,256&format=jpg&f=image",
+ "attribution": "NYS ITS Geospatial Services, orthoimagery 2022-2025",
+ "license": "NYS public orthoimagery",
+ "edits": [
+  {
+   "kind": "car",
+   "x": 0.5645,
+   "y": 0.6407
+  },
+  {
+   "kind": "car",
+   "x": 0.609,
+   "y": 0.5131
+  },
+  {
+   "kind": "car",
+   "x": 0.6678,
+   "y": 0.3923
+  },
+  {
+   "kind": "car",
+   "x": 0.7265,
+   "y": 0.2715
+  },
+  {
+   "kind": "truck",
+   "x": 0.5871,
+   "y": 0.8761
+  }
+ ]
+}

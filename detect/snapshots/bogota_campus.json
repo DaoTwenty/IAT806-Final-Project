@@ -1,0 +1,20 @@
+{
+  "image": "bogota_campus.png",
+  "width": 5278,
+  "height": 3476,
+  "bbox": [
+    -74.083879,
+    4.635542,
+    -74.076801,
+    4.640189
+  ],
+  "zoom": 20,
+  "metres_per_px": 0.1488,
+  "tiles": "315/315",
+  "source": "https://tiles.openaerialmap.org/6a5562c041ff085da0a843a0/0/6a5562c041ff085da0a843a1/{z}/{x}/{y}",
+  "attribution": "OSM Colombia via OpenAerialMap",
+  "license": "CC-BY 4.0",
+  "title": "Universidad Nacional Bogot\u00e1",
+  "role": "points",
+  "date": "2026-05-25"
+}

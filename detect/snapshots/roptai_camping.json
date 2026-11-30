@@ -1,0 +1,20 @@
+{
+  "image": "roptai_camping.png",
+  "width": 4637,
+  "height": 3623,
+  "bbox": [
+    5.131412,
+    50.110429,
+    5.13763,
+    50.113545
+  ],
+  "zoom": 20,
+  "metres_per_px": 0.0957,
+  "tiles": "274/304",
+  "source": "https://tiles.openaerialmap.org/6a832eec7a0f92eb08965428/0/6a832eec7a0f92eb08965429/{z}/{x}/{y}",
+  "attribution": "A. Jongbloed via OpenAerialMap",
+  "license": "CC-BY 4.0",
+  "title": "Camping Le Roptai",
+  "role": "points",
+  "date": "2026-08-17"
+}

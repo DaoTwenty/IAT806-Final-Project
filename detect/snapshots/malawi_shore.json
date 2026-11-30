@@ -1,0 +1,20 @@
+{
+  "image": "malawi_shore.png",
+  "width": 2222,
+  "height": 1255,
+  "bbox": [
+    35.239275,
+    -14.45195,
+    35.242255,
+    -14.450321
+  ],
+  "zoom": 20,
+  "metres_per_px": 0.1446,
+  "tiles": "50/50",
+  "source": "https://tiles.openaerialmap.org/6ac2f282a19ff675fdcf0e79/0/6ac2f282a19ff675fdcf0e7a/{z}/{x}/{y}",
+  "attribution": "Clinton Nkolokosa via OpenAerialMap",
+  "license": "CC-BY 4.0",
+  "title": "Lake Malawi Shore",
+  "role": "contours",
+  "date": "2026-10-04"
+}

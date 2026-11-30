@@ -1,0 +1,16 @@
+{
+  "image": "valenzuela_z20.png",
+  "width": 3697,
+  "height": 2542,
+  "bbox": [
+    121.000658,
+    14.705032,
+    121.005616,
+    14.708329
+  ],
+  "zoom": 20,
+  "metres_per_px": 0.1444,
+  "source": "https://tiles.openaerialmap.org/6aea86f4b382180109597089/1/6aea86f4b38218010959708c/{z}/{x}/{y}",
+  "attribution": "OMM/PACSII/@geoleighyers via OpenAerialMap",
+  "license": "CC-BY 4.0"
+}

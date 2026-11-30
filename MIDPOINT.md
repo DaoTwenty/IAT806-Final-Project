@@ -1,0 +1,11 @@
+# City Score — midpoint write-up
+
+My project combines music (in its symbolic form) and maps, two things I am a nerd about. I had originally seen Instagram Reels where moving objects in a video would trigger notes, or another where sketching would make notes sound, with the pitch proportional to how high on the canvas the line was. This got me thinking about other ways I could transform unusual data into music. I then thought about maps, and how many different structures and elements exist on maps (especially satellite data) that I can transform into music.
+
+The first element I explored was object detection (cars, boats, etc.) that would represent different instruments. I also added region detection (water, land, roads, etc.); the outlines of these regions would also become melodic contours.
+
+So this meant that maps could create music. But what about the other way around? I explored using image inpainting models (inspired by Google Earth’s very short-lived generative model) that could ”add” elements to the map. Therefore, if the user wanted to add a new note in the musical score, that would translate to a new object on the map. Furthermore, I could also use a generative model for the music, which would also translate into map inpainting (using a diffusion image model).
+
+I ran into multiple issues; the object detection was fairly weak and only detected cars. Furthermore, the cars were often in isolated groups, so the music didn’t sound continuous. The detected regions worked better. The next issue is the open-source satellite imagery. Right now, I am using presets of locations, and not a scrollable map (like Google Earth). This would be the ideal case. Finally, the image inpainting on maps would often create overlaying effects (instead of seamless inpainting) and would also get the scale wrong (a car the size of a building).
+
+In terms of the projected direction of this project: I may leave out the generative music model altogether, as it’s now secondary and not crucial to this project. I will work on getting the detection and inpainting to a better quality. The goal, is to have the user edit a joint map/music pair, in either modality, and see how one edit on one modality affects the other.

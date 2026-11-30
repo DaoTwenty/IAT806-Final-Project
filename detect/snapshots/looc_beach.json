@@ -1,0 +1,20 @@
+{
+  "image": "looc_beach.png",
+  "width": 1794,
+  "height": 6235,
+  "bbox": [
+    120.284499,
+    13.815413,
+    120.289313,
+    13.831652
+  ],
+  "zoom": 19,
+  "metres_per_px": 0.2899,
+  "tiles": "181/225",
+  "source": "https://tiles.openaerialmap.org/6a4b8ceb6332d62593123e51/5/6a4b8ceb6332d62593123e5c/{z}/{x}/{y}",
+  "attribution": "Help.NGO via OpenAerialMap",
+  "license": "CC-BY 4.0",
+  "title": "Balabara Beach, Ambil Island, Looc",
+  "role": "contours",
+  "date": "2026-05-25"
+}

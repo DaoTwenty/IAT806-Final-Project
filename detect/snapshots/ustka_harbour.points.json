@@ -1,0 +1,548 @@
+{
+ "image": "ustka_harbour.png",
+ "width": 2356,
+ "height": 2545,
+ "model": "yolo11s-obb.pt",
+ "params": {
+  "conf": 0.05,
+  "tile": 1024,
+  "imgsz": 1024,
+  "overlap": 0.2
+ },
+ "points": [
+  {
+   "cls": "small vehicle",
+   "conf": 0.341,
+   "x": 0.0533,
+   "y": 0.1342
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.503,
+   "x": 0.056,
+   "y": 0.1423
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.414,
+   "x": 0.0566,
+   "y": 0.28
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.582,
+   "x": 0.0615,
+   "y": 0.1575
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.642,
+   "x": 0.0629,
+   "y": 0.1661
+  },
+  {
+   "cls": "large vehicle",
+   "conf": 0.302,
+   "x": 0.0654,
+   "y": 0.1724
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.307,
+   "x": 0.0676,
+   "y": 0.1815
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.299,
+   "x": 0.0692,
+   "y": 0.1901
+  },
+  {
+   "cls": "large vehicle",
+   "conf": 0.401,
+   "x": 0.075,
+   "y": 0.2043
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.527,
+   "x": 0.075,
+   "y": 0.4479
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.485,
+   "x": 0.0752,
+   "y": 0.2043
+  },
+  {
+   "cls": "large vehicle",
+   "conf": 0.441,
+   "x": 0.077,
+   "y": 0.2129
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.253,
+   "x": 0.079,
+   "y": 0.2218
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.489,
+   "x": 0.0813,
+   "y": 0.2299
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.701,
+   "x": 0.0856,
+   "y": 0.2452
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.737,
+   "x": 0.0875,
+   "y": 0.1391
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.764,
+   "x": 0.0879,
+   "y": 0.254
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.41,
+   "x": 0.0885,
+   "y": 0.2027
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.755,
+   "x": 0.0891,
+   "y": 0.4441
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.064,
+   "x": 0.0894,
+   "y": 0.1546
+  },
+  {
+   "cls": "large vehicle",
+   "conf": 0.211,
+   "x": 0.0895,
+   "y": 0.1966
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.198,
+   "x": 0.0909,
+   "y": 0.2126
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.694,
+   "x": 0.0923,
+   "y": 0.269
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.68,
+   "x": 0.0933,
+   "y": 0.2776
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.557,
+   "x": 0.0978,
+   "y": 0.2938
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.754,
+   "x": 0.1044,
+   "y": 0.3156
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.691,
+   "x": 0.1063,
+   "y": 0.2144
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.778,
+   "x": 0.1081,
+   "y": 0.3307
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.77,
+   "x": 0.1101,
+   "y": 0.3389
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.755,
+   "x": 0.1153,
+   "y": 0.3536
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.431,
+   "x": 0.1175,
+   "y": 0.0964
+  },
+  {
+   "cls": "large vehicle",
+   "conf": 0.805,
+   "x": 0.1181,
+   "y": 0.2655
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.726,
+   "x": 0.119,
+   "y": 0.3686
+  },
+  {
+   "cls": "ship",
+   "conf": 0.593,
+   "x": 0.1199,
+   "y": 0.1037
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.609,
+   "x": 0.1216,
+   "y": 0.3774
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.061,
+   "x": 0.1231,
+   "y": 0.109
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.731,
+   "x": 0.1241,
+   "y": 0.3861
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.086,
+   "x": 0.1375,
+   "y": 0.323
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.258,
+   "x": 0.1405,
+   "y": 0.0861
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.815,
+   "x": 0.1474,
+   "y": 0.3888
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.805,
+   "x": 0.1661,
+   "y": 0.3845
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.817,
+   "x": 0.1952,
+   "y": 0.2711
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.705,
+   "x": 0.2006,
+   "y": 0.0821
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.488,
+   "x": 0.2016,
+   "y": 0.6344
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.778,
+   "x": 0.2061,
+   "y": 0.6643
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.831,
+   "x": 0.209,
+   "y": 0.2655
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.783,
+   "x": 0.2162,
+   "y": 0.1401
+  },
+  {
+   "cls": "storage tank",
+   "conf": 0.097,
+   "x": 0.2183,
+   "y": 0.3662
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.707,
+   "x": 0.2207,
+   "y": 0.6572
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.364,
+   "x": 0.2309,
+   "y": 0.185
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.795,
+   "x": 0.2312,
+   "y": 0.3032
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.812,
+   "x": 0.2346,
+   "y": 0.3185
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.766,
+   "x": 0.2416,
+   "y": 0.5888
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.72,
+   "x": 0.2535,
+   "y": 0.6084
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.67,
+   "x": 0.2784,
+   "y": 0.6584
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.541,
+   "x": 0.2858,
+   "y": 0.1794
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.104,
+   "x": 0.3044,
+   "y": 0.6793
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.122,
+   "x": 0.3091,
+   "y": 0.6657
+  },
+  {
+   "cls": "large vehicle",
+   "conf": 0.5,
+   "x": 0.3091,
+   "y": 0.666
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.085,
+   "x": 0.3405,
+   "y": 0.0724
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.109,
+   "x": 0.3453,
+   "y": 0.3895
+  },
+  {
+   "cls": "large vehicle",
+   "conf": 0.098,
+   "x": 0.372,
+   "y": 0.1867
+  },
+  {
+   "cls": "ship",
+   "conf": 0.282,
+   "x": 0.3722,
+   "y": 0.1874
+  },
+  {
+   "cls": "ship",
+   "conf": 0.213,
+   "x": 0.3887,
+   "y": 0.1837
+  },
+  {
+   "cls": "large vehicle",
+   "conf": 0.598,
+   "x": 0.3956,
+   "y": 0.1557
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.623,
+   "x": 0.3989,
+   "y": 0.726
+  },
+  {
+   "cls": "large vehicle",
+   "conf": 0.268,
+   "x": 0.4172,
+   "y": 0.1514
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.089,
+   "x": 0.4237,
+   "y": 0.3551
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.139,
+   "x": 0.4311,
+   "y": 0.1933
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.105,
+   "x": 0.4333,
+   "y": 0.5776
+  },
+  {
+   "cls": "ship",
+   "conf": 0.22,
+   "x": 0.445,
+   "y": 0.4007
+  },
+  {
+   "cls": "storage tank",
+   "conf": 0.136,
+   "x": 0.5047,
+   "y": 0.3911
+  },
+  {
+   "cls": "storage tank",
+   "conf": 0.095,
+   "x": 0.5421,
+   "y": 0.3217
+  },
+  {
+   "cls": "ship",
+   "conf": 0.319,
+   "x": 0.5599,
+   "y": 0.1567
+  },
+  {
+   "cls": "ship",
+   "conf": 0.13,
+   "x": 0.5691,
+   "y": 0.1926
+  },
+  {
+   "cls": "ship",
+   "conf": 0.828,
+   "x": 0.5748,
+   "y": 0.2422
+  },
+  {
+   "cls": "ship",
+   "conf": 0.131,
+   "x": 0.5763,
+   "y": 0.3284
+  },
+  {
+   "cls": "ship",
+   "conf": 0.146,
+   "x": 0.5977,
+   "y": 0.4227
+  },
+  {
+   "cls": "ship",
+   "conf": 0.71,
+   "x": 0.5983,
+   "y": 0.3596
+  },
+  {
+   "cls": "ship",
+   "conf": 0.806,
+   "x": 0.6234,
+   "y": 0.436
+  },
+  {
+   "cls": "ship",
+   "conf": 0.123,
+   "x": 0.6297,
+   "y": 0.4416
+  },
+  {
+   "cls": "ship",
+   "conf": 0.88,
+   "x": 0.6407,
+   "y": 0.4574
+  },
+  {
+   "cls": "ship",
+   "conf": 0.692,
+   "x": 0.7089,
+   "y": 0.3168
+  },
+  {
+   "cls": "ship",
+   "conf": 0.125,
+   "x": 0.7226,
+   "y": 0.3689
+  },
+  {
+   "cls": "ship",
+   "conf": 0.875,
+   "x": 0.7287,
+   "y": 0.4879
+  },
+  {
+   "cls": "ship",
+   "conf": 0.051,
+   "x": 0.7577,
+   "y": 0.3043
+  },
+  {
+   "cls": "ship",
+   "conf": 0.098,
+   "x": 0.7771,
+   "y": 0.2645
+  },
+  {
+   "cls": "ship",
+   "conf": 0.157,
+   "x": 0.781,
+   "y": 0.2793
+  },
+  {
+   "cls": "harbor",
+   "conf": 0.076,
+   "x": 0.832,
+   "y": 0.6028
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+  "image": "dhaka_campus.png",
+  "width": 2818,
+  "height": 2672,
+  "bbox": [
+    90.396044,
+    23.726453,
+    90.399823,
+    23.729734
+  ],
+  "zoom": 20,
+  "metres_per_px": 0.1367,
+  "tiles": "134/144",
+  "source": "https://tiles.openaerialmap.org/6a3842ac76654b2b3d24f4f1/0/6a3842ac76654b2b3d24f4f2/{z}/{x}/{y}",
+  "attribution": "Harry Machmud via OpenAerialMap",
+  "license": "CC-BY 4.0",
+  "title": "Dhaka University, task 5",
+  "role": "points",
+  "date": "2026-06-19"
+}

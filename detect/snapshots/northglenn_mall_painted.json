@@ -1,0 +1,34 @@
+{
+  "image": "northglenn_mall_painted.png",
+  "width": 1923,
+  "height": 1296,
+  "bbox": [
+    -104.96475,
+    39.898128,
+    -104.96217,
+    39.899462
+  ],
+  "zoom": 20,
+  "metres_per_px": 0.1145,
+  "tiles": "48/48",
+  "source": "https://tiles.openaerialmap.org/6a8750b7510aa7ee517f3ab8/0/6a8750b7510aa7ee517f3ab9/{z}/{x}/{y}",
+  "attribution": "North Metro Fire Rescue District via OpenAerialMap",
+  "license": "CC-BY 4.0",
+  "title": "Northglenn Strip Mall",
+  "role": "points",
+  "date": "2026-08-20",
+  "painted_from": "northglenn_mall",
+  "edits": [
+    {
+      "prompt": "cars parked side by side in a parking lot",
+      "seed": 1987410627,
+      "box": [
+        1567,
+        43,
+        1750,
+        735
+      ],
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compose the Map</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="player compose">
+  <aside id="side">
+    <header>
+      <nav><a href="./">Sources</a><a href="play.html">Player</a><a href="draw.html">Draw</a><a href="compose.html" class="here">Compose</a></nav>
+      <h1>MIDI → Map</h1>
+      <p class="sub">Notes become places on the map, then things painted there</p>
+    </header>
+
+    <section id="transportPanel"></section>
+
+    <section>
+      <h2>Map</h2>
+      <select id="snap"></select>
+      <label class="check"><input type="checkbox" id="playMap"> Play the map's own notes too</label>
+      <div class="meta" id="mapMeta"></div>
+    </section>
+
+    <section>
+      <h2>Composition</h2>
+      <div class="row">
+        <label class="inline">Channel <select id="channel"></select></label>
+      </div>
+      <div class="row">
+        <button id="copyMap" class="btn ghost small" type="button">Copy map notes in</button>
+        <label class="btn ghost small"><input type="file" id="midiFile" accept=".mid,.midi,audio/midi" hidden>Import .mid</label>
+        <button id="exportMidi" class="btn ghost small" type="button">Export .mid</button>
+        <button id="clearComp" class="btn ghost small" type="button">Clear</button>
+      </div>
+      <p class="hint">In the roll: click to add a note on the selected channel (drag to lengthen), drag to move, drag the right edge to resize, right-click or Alt-click to delete. Faded notes are the map's own.</p>
+    </section>
+
+    <section>
+      <h2>MIDI-GPT</h2>
+      <div class="seg seg2" id="genMode">
+        <button type="button" data-k="add">Add a part</button>
+        <button type="button" data-k="vary">Vary a part</button>
+      </div>
+      <label class="slider"><span>Temperature <output id="tempOut"></output></span>
+        <input type="range" id="temp" min="0.5" max="1.5" step="0.05"></label>
+      <label class="slider" id="amountWrap"><span>Vary amount <output id="amountOut"></output></span>
+        <input type="range" id="amount" min="0.1" max="1" step="0.05"></label>
+      <div class="row">
+        <button id="gen" class="btn primary" type="button">Generate</button>
+        <button id="undoGen" class="btn ghost small" type="button">Undo</button>
+      </div>
+      <div id="genStatus" class="status"></div>
+      <p class="hint">Writes or varies the selected channel, using everything else (composition and map) as context. Vary keeps the rhythm, so objects keep their time and move in pitch.</p>
+    </section>
+
+    <section>
+      <h2>Channels → what gets painted</h2>
+      <ul id="rows"></ul>
+      <p class="hint">Object: each note is painted as objects from its start to its end (size in metres). Line: a channel's notes join into one stepped line (width in metres). "Finds as" is the detector class used to check the result.</p>
+    </section>
+
+    <section>
+      <h2>Paint</h2>
+      <label class="check"><input type="checkbox" id="showLayout"> Show layout on the map</label>
+      <div class="grid2b">
+        <label>Steps <select id="steps"><option>10</option><option selected>20</option><option>30</option></select></label>
+        <label>Max tiles <select id="maxTiles"><option>12</option><option selected>24</option><option>40</option></select></label>
+        <label>Edge blend <select id="soft"><option value="2">2 m</option><option value="4" selected>4 m</option><option value="8">8 m</option><option value="12">12 m</option></select></label>
+      </div>
+      <div class="meta" id="estimate"></div>
+      <button id="paint" class="btn primary" type="button">Paint composition into map</button>
+      <div id="paintStatus" class="status"></div>
+      <div class="meta" id="loopback"></div>
+    </section>
+
+    <section id="scannerPanel"></section>
+    <section id="notesPanel"></section>
+    <section id="outputsPanel"></section>
+  </aside>
+
+  <main>
+    <canvas id="view"></canvas>
+    <canvas id="roll"></canvas>
+    <div id="empty">No snapshots yet. Fetch one on the Sources page first.</div>
+  </main>
+
+  <script type="module" src="js/compose.js"></script>
+</body>
+</html>

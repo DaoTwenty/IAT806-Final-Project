@@ -1,0 +1,56 @@
+{
+  "image": "hay_on_wye_river_painted.png",
+  "width": 4337,
+  "height": 2806,
+  "bbox": [
+    -3.143856,
+    52.069092,
+    -3.120588,
+    52.078344
+  ],
+  "zoom": 18,
+  "metres_per_px": 0.367,
+  "tiles": "216/216",
+  "source": "https://tiles.openaerialmap.org/6a70d144c02c01b6a7de1666/0/6a70d144c02c01b6a7de1667/{z}/{x}/{y}",
+  "attribution": "OSM via OpenAerialMap",
+  "license": "CC-BY 4.0",
+  "title": "Hay-on-Wye Summer 2026",
+  "role": "contours",
+  "date": "2026-08-03",
+  "painted_from": "hay_on_wye_river",
+  "edits": [
+    {
+      "prompt": "Military base and airstrip",
+      "seed": 1662414589,
+      "box": [
+        784,
+        2088,
+        1270,
+        2468
+      ],
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting"
+    },
+    {
+      "prompt": "beautiful pond",
+      "seed": 93198753,
+      "box": [
+        1882,
+        2140,
+        2186,
+        2445
+      ],
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting"
+    },
+    {
+      "prompt": "funeral",
+      "seed": 1581357292,
+      "box": [
+        2213,
+        785,
+        2508,
+        1160
+      ],
+      "model": "stable-diffusion-v1-5/stable-diffusion-inpainting"
+    }
+  ]
+}

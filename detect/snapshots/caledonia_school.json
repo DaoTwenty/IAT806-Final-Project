@@ -1,0 +1,20 @@
+{
+  "image": "caledonia_school.png",
+  "width": 2813,
+  "height": 3954,
+  "bbox": [
+    -3.443064,
+    56.03131,
+    -3.435518,
+    56.037235
+  ],
+  "zoom": 19,
+  "metres_per_px": 0.1668,
+  "tiles": "204/204",
+  "source": "https://tiles.openaerialmap.org/6a7634edc2c3065410849787/0/6a7634edc2c3065410849788/{z}/{x}/{y}",
+  "attribution": "Adrian Wendland via OpenAerialMap",
+  "license": "CC-BY 4.0",
+  "title": "Caledonia High School",
+  "role": "points",
+  "date": "2026-08-06"
+}

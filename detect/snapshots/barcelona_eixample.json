@@ -1,0 +1,17 @@
+{
+  "image": "barcelona_eixample.png",
+  "width": 4102,
+  "height": 3479,
+  "bbox": [
+    2.154,
+    41.387,
+    2.165,
+    41.394
+  ],
+  "zoom": 19,
+  "metres_per_px": 0.224,
+  "tiles": "270/270",
+  "source": "https://geoserveis.icgc.cat/icc_mapesmultibase/noutm/wmts/orto/GRID3857/{z}/{x}/{y}.jpeg",
+  "attribution": "Institut Cartografic i Geologic de Catalunya (ICGC)",
+  "license": "CC-BY 4.0"
+}

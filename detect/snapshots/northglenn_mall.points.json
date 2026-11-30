@@ -1,0 +1,314 @@
+{
+ "image": "northglenn_mall.png",
+ "width": 1923,
+ "height": 1296,
+ "model": "yolo11s-obb.pt",
+ "params": {
+  "conf": 0.05,
+  "tile": 1024,
+  "imgsz": 1024,
+  "overlap": 0.2
+ },
+ "points": [
+  {
+   "cls": "small vehicle",
+   "conf": 0.844,
+   "x": 0.1369,
+   "y": 0.6248
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.826,
+   "x": 0.1384,
+   "y": 0.4799
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.814,
+   "x": 0.1385,
+   "y": 0.5356
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.832,
+   "x": 0.1385,
+   "y": 0.5534
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.838,
+   "x": 0.1391,
+   "y": 0.5709
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.861,
+   "x": 0.1395,
+   "y": 0.5993
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.782,
+   "x": 0.1408,
+   "y": 0.4598
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.817,
+   "x": 0.1411,
+   "y": 0.4985
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.817,
+   "x": 0.1415,
+   "y": 0.5166
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.13,
+   "x": 0.1454,
+   "y": 0.4413
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.126,
+   "x": 0.1455,
+   "y": 0.6833
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.309,
+   "x": 0.1879,
+   "y": 0.2501
+  },
+  {
+   "cls": "large vehicle",
+   "conf": 0.332,
+   "x": 0.1882,
+   "y": 0.2502
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.827,
+   "x": 0.1993,
+   "y": 0.6304
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.72,
+   "x": 0.2017,
+   "y": 0.4837
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.211,
+   "x": 0.2029,
+   "y": 0.7327
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.802,
+   "x": 0.2034,
+   "y": 0.5017
+  },
+  {
+   "cls": "large vehicle",
+   "conf": 0.065,
+   "x": 0.2034,
+   "y": 0.7327
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.404,
+   "x": 0.2041,
+   "y": 0.5205
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.567,
+   "x": 0.3367,
+   "y": 0.0263
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.698,
+   "x": 0.4794,
+   "y": 0.1461
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.848,
+   "x": 0.5068,
+   "y": 0.1449
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.846,
+   "x": 0.6043,
+   "y": 0.7349
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.834,
+   "x": 0.6044,
+   "y": 0.7153
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.801,
+   "x": 0.6061,
+   "y": 0.2408
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.831,
+   "x": 0.6069,
+   "y": 0.696
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.84,
+   "x": 0.6083,
+   "y": 0.7744
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.856,
+   "x": 0.6091,
+   "y": 0.286
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.841,
+   "x": 0.6092,
+   "y": 0.5532
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.809,
+   "x": 0.6094,
+   "y": 0.4988
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.847,
+   "x": 0.6098,
+   "y": 0.2673
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.82,
+   "x": 0.6099,
+   "y": 0.3048
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.804,
+   "x": 0.6121,
+   "y": 0.5355
+  },
+  {
+   "cls": "large vehicle",
+   "conf": 0.669,
+   "x": 0.681,
+   "y": 0.2138
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.738,
+   "x": 0.6825,
+   "y": 0.3718
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.819,
+   "x": 0.6973,
+   "y": 0.3731
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.814,
+   "x": 0.698,
+   "y": 0.3378
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.813,
+   "x": 0.7112,
+   "y": 0.3784
+  },
+  {
+   "cls": "large vehicle",
+   "conf": 0.765,
+   "x": 0.7119,
+   "y": 0.3378
+  },
+  {
+   "cls": "large vehicle",
+   "conf": 0.804,
+   "x": 0.7173,
+   "y": 0.2089
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.539,
+   "x": 0.7247,
+   "y": 0.3378
+  },
+  {
+   "cls": "large vehicle",
+   "conf": 0.589,
+   "x": 0.7248,
+   "y": 0.338
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.811,
+   "x": 0.7252,
+   "y": 0.3743
+  },
+  {
+   "cls": "large vehicle",
+   "conf": 0.805,
+   "x": 0.7484,
+   "y": 0.3361
+  },
+  {
+   "cls": "large vehicle",
+   "conf": 0.778,
+   "x": 0.7621,
+   "y": 0.2032
+  },
+  {
+   "cls": "large vehicle",
+   "conf": 0.838,
+   "x": 0.7642,
+   "y": 0.3381
+  },
+  {
+   "cls": "large vehicle",
+   "conf": 0.782,
+   "x": 0.7792,
+   "y": 0.3365
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.451,
+   "x": 0.7896,
+   "y": 0.6145
+  },
+  {
+   "cls": "large vehicle",
+   "conf": 0.724,
+   "x": 0.7943,
+   "y": 0.3374
+  },
+  {
+   "cls": "large vehicle",
+   "conf": 0.055,
+   "x": 0.8182,
+   "y": 0.6236
+  }
+ ]
+}

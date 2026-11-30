@@ -1,0 +1,20 @@
+{
+  "image": "echo_meadows_trail.png",
+  "width": 5843,
+  "height": 2268,
+  "bbox": [
+    -119.304847,
+    45.722918,
+    -119.289175,
+    45.727165
+  ],
+  "zoom": 19,
+  "metres_per_px": 0.2084,
+  "tiles": "220/240",
+  "source": "https://tiles.openaerialmap.org/6ae839b54a6a202508cd938d/0/6ae839b54a6a202508cd938e/{z}/{x}/{y}",
+  "attribution": "Gary Stebbins via OpenAerialMap",
+  "license": "CC-BY 4.0",
+  "title": "Echo Meadows - Oregon California Trail",
+  "role": "contours",
+  "date": "2026-10-30"
+}

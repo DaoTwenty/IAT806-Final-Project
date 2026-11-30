@@ -1,0 +1,314 @@
+{
+ "image": "monterrey_park.png",
+ "width": 3980,
+ "height": 1835,
+ "model": "yolo11s-obb.pt",
+ "params": {
+  "conf": 0.05,
+  "tile": 1024,
+  "imgsz": 1024,
+  "overlap": 0.2
+ },
+ "points": [
+  {
+   "cls": "small vehicle",
+   "conf": 0.641,
+   "x": 0.0032,
+   "y": 0.0841
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.665,
+   "x": 0.0044,
+   "y": 0.1063
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.744,
+   "x": 0.0064,
+   "y": 0.1778
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.399,
+   "x": 0.0081,
+   "y": 0.2061
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.105,
+   "x": 0.0089,
+   "y": 0.2397
+  },
+  {
+   "cls": "large vehicle",
+   "conf": 0.105,
+   "x": 0.0089,
+   "y": 0.2819
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.131,
+   "x": 0.0091,
+   "y": 0.2823
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.588,
+   "x": 0.0104,
+   "y": 0.3089
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.169,
+   "x": 0.0596,
+   "y": 0.9482
+  },
+  {
+   "cls": "plane",
+   "conf": 0.531,
+   "x": 0.069,
+   "y": 0.4446
+  },
+  {
+   "cls": "plane",
+   "conf": 0.831,
+   "x": 0.0734,
+   "y": 0.5004
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.35,
+   "x": 0.1564,
+   "y": 0.0405
+  },
+  {
+   "cls": "large vehicle",
+   "conf": 0.069,
+   "x": 0.1582,
+   "y": 0.0411
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.348,
+   "x": 0.2799,
+   "y": 0.0301
+  },
+  {
+   "cls": "large vehicle",
+   "conf": 0.064,
+   "x": 0.2801,
+   "y": 0.0294
+  },
+  {
+   "cls": "storage tank",
+   "conf": 0.051,
+   "x": 0.281,
+   "y": 0.2787
+  },
+  {
+   "cls": "storage tank",
+   "conf": 0.167,
+   "x": 0.3579,
+   "y": 0.0752
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.383,
+   "x": 0.3659,
+   "y": 0.0338
+  },
+  {
+   "cls": "baseball diamond",
+   "conf": 0.138,
+   "x": 0.3932,
+   "y": 0.6024
+  },
+  {
+   "cls": "soccer ball field",
+   "conf": 0.675,
+   "x": 0.4138,
+   "y": 0.5077
+  },
+  {
+   "cls": "basketball court",
+   "conf": 0.217,
+   "x": 0.4151,
+   "y": 0.5073
+  },
+  {
+   "cls": "soccer ball field",
+   "conf": 0.253,
+   "x": 0.4204,
+   "y": 0.5173
+  },
+  {
+   "cls": "basketball court",
+   "conf": 0.153,
+   "x": 0.4205,
+   "y": 0.5194
+  },
+  {
+   "cls": "soccer ball field",
+   "conf": 0.38,
+   "x": 0.4338,
+   "y": 0.4985
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.688,
+   "x": 0.5076,
+   "y": 0.0247
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.096,
+   "x": 0.5124,
+   "y": 0.9226
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.779,
+   "x": 0.521,
+   "y": 0.0242
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.482,
+   "x": 0.5392,
+   "y": 0.9245
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.642,
+   "x": 0.5548,
+   "y": 0.0247
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.655,
+   "x": 0.5704,
+   "y": 0.0273
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.514,
+   "x": 0.572,
+   "y": 0.9256
+  },
+  {
+   "cls": "roundabout",
+   "conf": 0.782,
+   "x": 0.6134,
+   "y": 0.4828
+  },
+  {
+   "cls": "large vehicle",
+   "conf": 0.499,
+   "x": 0.6184,
+   "y": 0.9272
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.709,
+   "x": 0.6197,
+   "y": 0.0289
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.737,
+   "x": 0.6322,
+   "y": 0.0285
+  },
+  {
+   "cls": "large vehicle",
+   "conf": 0.069,
+   "x": 0.6343,
+   "y": 0.9281
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.76,
+   "x": 0.667,
+   "y": 0.0307
+  },
+  {
+   "cls": "large vehicle",
+   "conf": 0.279,
+   "x": 0.6699,
+   "y": 0.9303
+  },
+  {
+   "cls": "roundabout",
+   "conf": 0.073,
+   "x": 0.6729,
+   "y": 0.7314
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.519,
+   "x": 0.6835,
+   "y": 0.9326
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.755,
+   "x": 0.7066,
+   "y": 0.0341
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.112,
+   "x": 0.7433,
+   "y": 0.8753
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.807,
+   "x": 0.8201,
+   "y": 0.9444
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.578,
+   "x": 0.8829,
+   "y": 0.9519
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.822,
+   "x": 0.8933,
+   "y": 0.9536
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.761,
+   "x": 0.9155,
+   "y": 0.9583
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.801,
+   "x": 0.927,
+   "y": 0.9588
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.782,
+   "x": 0.9367,
+   "y": 0.9608
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.705,
+   "x": 0.9538,
+   "y": 0.9711
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.808,
+   "x": 0.9617,
+   "y": 0.9643
+  }
+ ]
+}

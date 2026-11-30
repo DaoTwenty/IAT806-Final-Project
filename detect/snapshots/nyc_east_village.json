@@ -1,0 +1,17 @@
+{
+  "image": "nyc_east_village.png",
+  "width": 3915,
+  "height": 3444,
+  "bbox": [
+    -73.987,
+    40.7225,
+    -73.9765,
+    40.7295
+  ],
+  "zoom": 19,
+  "metres_per_px": 0.2263,
+  "tiles": "224/224",
+  "source": "https://orthos.its.ny.gov/arcgis/rest/services/wms/Latest/MapServer/export?bbox={bbox}&bboxSR=3857&imageSR=3857&size=256,256&format=jpg&f=image",
+  "attribution": "NYS ITS Geospatial Services, orthoimagery 2022-2025",
+  "license": "NYS public orthoimagery"
+}

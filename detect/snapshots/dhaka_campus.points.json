@@ -1,0 +1,344 @@
+{
+ "image": "dhaka_campus.png",
+ "width": 2818,
+ "height": 2672,
+ "model": "yolo11s-obb.pt",
+ "params": {
+  "conf": 0.05,
+  "tile": 1024,
+  "imgsz": 1024,
+  "overlap": 0.2
+ },
+ "points": [
+  {
+   "cls": "tennis court",
+   "conf": 0.109,
+   "x": 0.1793,
+   "y": 0.1672
+  },
+  {
+   "cls": "swimming pool",
+   "conf": 0.169,
+   "x": 0.1894,
+   "y": 0.1642
+  },
+  {
+   "cls": "swimming pool",
+   "conf": 0.233,
+   "x": 0.294,
+   "y": 0.8656
+  },
+  {
+   "cls": "storage tank",
+   "conf": 0.069,
+   "x": 0.3411,
+   "y": 0.6928
+  },
+  {
+   "cls": "harbor",
+   "conf": 0.104,
+   "x": 0.3553,
+   "y": 0.0942
+  },
+  {
+   "cls": "tennis court",
+   "conf": 0.066,
+   "x": 0.3598,
+   "y": 0.2366
+  },
+  {
+   "cls": "ship",
+   "conf": 0.423,
+   "x": 0.4064,
+   "y": 0.5671
+  },
+  {
+   "cls": "ship",
+   "conf": 0.142,
+   "x": 0.4139,
+   "y": 0.5655
+  },
+  {
+   "cls": "soccer ball field",
+   "conf": 0.08,
+   "x": 0.4206,
+   "y": 0.6017
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.316,
+   "x": 0.4302,
+   "y": 0.1649
+  },
+  {
+   "cls": "ship",
+   "conf": 0.217,
+   "x": 0.4378,
+   "y": 0.177
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.158,
+   "x": 0.438,
+   "y": 0.1768
+  },
+  {
+   "cls": "large vehicle",
+   "conf": 0.118,
+   "x": 0.4385,
+   "y": 0.1455
+  },
+  {
+   "cls": "ship",
+   "conf": 0.077,
+   "x": 0.5042,
+   "y": 0.9805
+  },
+  {
+   "cls": "large vehicle",
+   "conf": 0.104,
+   "x": 0.5043,
+   "y": 0.9805
+  },
+  {
+   "cls": "storage tank",
+   "conf": 0.053,
+   "x": 0.5261,
+   "y": 0.2418
+  },
+  {
+   "cls": "soccer ball field",
+   "conf": 0.159,
+   "x": 0.5366,
+   "y": 0.6039
+  },
+  {
+   "cls": "ground track field",
+   "conf": 0.441,
+   "x": 0.5406,
+   "y": 0.6082
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.052,
+   "x": 0.544,
+   "y": 0.6848
+  },
+  {
+   "cls": "soccer ball field",
+   "conf": 0.248,
+   "x": 0.5451,
+   "y": 0.6311
+  },
+  {
+   "cls": "ground track field",
+   "conf": 0.116,
+   "x": 0.5464,
+   "y": 0.6318
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.104,
+   "x": 0.5474,
+   "y": 0.7048
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.275,
+   "x": 0.5728,
+   "y": 0.6769
+  },
+  {
+   "cls": "large vehicle",
+   "conf": 0.346,
+   "x": 0.5776,
+   "y": 0.6826
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.459,
+   "x": 0.5784,
+   "y": 0.6824
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.061,
+   "x": 0.6471,
+   "y": 0.6541
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.087,
+   "x": 0.6681,
+   "y": 0.6569
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.08,
+   "x": 0.6783,
+   "y": 0.6456
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.088,
+   "x": 0.691,
+   "y": 0.6672
+  },
+  {
+   "cls": "ship",
+   "conf": 0.376,
+   "x": 0.692,
+   "y": 0.8325
+  },
+  {
+   "cls": "large vehicle",
+   "conf": 0.074,
+   "x": 0.7005,
+   "y": 0.3104
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.711,
+   "x": 0.7006,
+   "y": 0.3091
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.435,
+   "x": 0.7095,
+   "y": 0.2526
+  },
+  {
+   "cls": "large vehicle",
+   "conf": 0.343,
+   "x": 0.7283,
+   "y": 0.2214
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.681,
+   "x": 0.7341,
+   "y": 0.2182
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.07,
+   "x": 0.7358,
+   "y": 0.3968
+  },
+  {
+   "cls": "soccer ball field",
+   "conf": 0.076,
+   "x": 0.7377,
+   "y": 0.8386
+  },
+  {
+   "cls": "baseball diamond",
+   "conf": 0.061,
+   "x": 0.738,
+   "y": 0.8388
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.48,
+   "x": 0.7444,
+   "y": 0.2174
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.212,
+   "x": 0.7648,
+   "y": 0.1316
+  },
+  {
+   "cls": "large vehicle",
+   "conf": 0.401,
+   "x": 0.773,
+   "y": 0.1155
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.245,
+   "x": 0.7829,
+   "y": 0.1421
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.068,
+   "x": 0.7909,
+   "y": 0.1479
+  },
+  {
+   "cls": "soccer ball field",
+   "conf": 0.38,
+   "x": 0.7967,
+   "y": 0.8158
+  },
+  {
+   "cls": "soccer ball field",
+   "conf": 0.345,
+   "x": 0.7977,
+   "y": 0.7935
+  },
+  {
+   "cls": "soccer ball field",
+   "conf": 0.32,
+   "x": 0.7979,
+   "y": 0.8056
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.481,
+   "x": 0.8162,
+   "y": 0.2676
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.055,
+   "x": 0.8164,
+   "y": 0.6307
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.055,
+   "x": 0.8227,
+   "y": 0.2719
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.393,
+   "x": 0.84,
+   "y": 0.2
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.326,
+   "x": 0.845,
+   "y": 0.2093
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.081,
+   "x": 0.8544,
+   "y": 0.5885
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.715,
+   "x": 0.8589,
+   "y": 0.2235
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.052,
+   "x": 0.866,
+   "y": 0.5946
+  },
+  {
+   "cls": "swimming pool",
+   "conf": 0.055,
+   "x": 0.9135,
+   "y": 0.6671
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Points Player</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="player">
+  <aside id="side">
+    <header>
+      <nav><a href="./">Sources</a><a href="play.html" class="here">Player</a><a href="draw.html">Draw</a><a href="compose.html">Compose</a></nav>
+      <h1>Points → Piano Roll</h1>
+      <p class="sub">Module 2 · scanners, notes, outputs</p>
+    </header>
+
+    <section id="transportPanel"></section>
+
+    <section>
+      <h2>Source</h2>
+      <select id="snap"></select>
+      <label class="slider">
+        <span>Min confidence <output id="confOut">0.25</output></span>
+        <input type="range" id="conf" min="0.05" max="0.95" step="0.01" value="0.25">
+      </label>
+      <ul id="classes"></ul>
+      <p class="hint">Channel sets the MIDI channel, the OSC channel argument and the built-in synth voice (10 = drums).</p>
+    </section>
+
+    <section id="scannerPanel"></section>
+    <section id="notesPanel"></section>
+    <section id="outputsPanel"></section>
+  </aside>
+
+  <main>
+    <canvas id="view"></canvas>
+    <canvas id="roll"></canvas>
+    <div id="empty">No detected snapshots yet. Run detection on the Sources page first.</div>
+  </main>
+
+  <script type="module" src="js/play.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "image": "puerto_rico_grid.png",
+  "width": 4115,
+  "height": 3199,
+  "bbox": [
+    -73.21049,
+    2.938404,
+    -73.204971,
+    2.942688
+  ],
+  "zoom": 20,
+  "metres_per_px": 0.1491,
+  "tiles": "234/234",
+  "source": "https://tiles.openaerialmap.org/6a16e7b6186ca37296d52dda/0/6a16e7b6186ca37296d52ddb/{z}/{x}/{y}",
+  "attribution": "HOT via OpenAerialMap",
+  "license": "CC-BY 4.0",
+  "title": "Centro Puerto Rico Meta",
+  "role": "contours",
+  "date": "2026-05-26"
+}

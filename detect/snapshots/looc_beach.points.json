@@ -1,0 +1,20 @@
+{
+ "image": "looc_beach.png",
+ "width": 1794,
+ "height": 6235,
+ "model": "yolo11s-obb.pt",
+ "params": {
+  "conf": 0.05,
+  "tile": 1024,
+  "imgsz": 1024,
+  "overlap": 0.2
+ },
+ "points": [
+  {
+   "cls": "ship",
+   "conf": 0.207,
+   "x": 0.4823,
+   "y": 0.2745
+  }
+ ]
+}

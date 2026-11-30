@@ -1,0 +1,12 @@
+# Python 3.11. torch 2.2.2 is the last release with Intel-Mac wheels; it also runs on Apple Silicon and Linux.
+torch==2.2.2
+torchvision==0.17.2
+numpy<2
+ultralytics==8.4.222
+opencv-python-headless<4.11
+requests
+pillow
+transformers==4.44.2
+diffusers==0.31.0
+fastapi
+uvicorn

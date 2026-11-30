@@ -1,0 +1,20 @@
+{
+  "image": "monterrey_park.png",
+  "width": 3980,
+  "height": 1835,
+  "bbox": [
+    -100.347912,
+    25.723969,
+    -100.342574,
+    25.726186
+  ],
+  "zoom": 20,
+  "metres_per_px": 0.1345,
+  "tiles": "136/136",
+  "source": "https://tiles.openaerialmap.org/6a3cb4b15406bb1d976cc25e/0/6a3cb4b15406bb1d976cc25f/{z}/{x}/{y}",
+  "attribution": "Samuel Cardona Garza via OpenAerialMap",
+  "license": "CC-BY 4.0",
+  "title": "Parque Libertad",
+  "role": "points",
+  "date": "2026-06-25"
+}

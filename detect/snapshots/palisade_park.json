@@ -1,0 +1,20 @@
+{
+  "image": "palisade_park.png",
+  "width": 3425,
+  "height": 2772,
+  "bbox": [
+    -104.999013,
+    40.000342,
+    -104.99442,
+    40.00319
+  ],
+  "zoom": 20,
+  "metres_per_px": 0.1144,
+  "tiles": "168/168",
+  "source": "https://tiles.openaerialmap.org/6a1e011cc5b141d5d4e48d19/0/6a1e011cc5b141d5d4e48d1a/{z}/{x}/{y}",
+  "attribution": "North Metro Fire Rescue District via OpenAerialMap",
+  "license": "CC-BY 4.0",
+  "title": "Palisade Park Amphitheater",
+  "role": "points",
+  "date": "2026-06-01"
+}

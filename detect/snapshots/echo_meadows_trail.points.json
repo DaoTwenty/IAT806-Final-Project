@@ -1,0 +1,13 @@
+{
+ "image": "echo_meadows_trail.png",
+ "width": 5843,
+ "height": 2268,
+ "model": "yolo11s-obb.pt",
+ "params": {
+  "conf": 0.05,
+  "tile": 1024,
+  "imgsz": 1024,
+  "overlap": 0.2
+ },
+ "points": []
+}

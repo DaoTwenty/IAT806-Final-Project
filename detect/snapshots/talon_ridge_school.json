@@ -1,0 +1,20 @@
+{
+  "image": "talon_ridge_school.png",
+  "width": 2643,
+  "height": 3677,
+  "bbox": [
+    -104.92198,
+    39.971791,
+    -104.918436,
+    39.97557
+  ],
+  "zoom": 20,
+  "metres_per_px": 0.1144,
+  "tiles": "176/176",
+  "source": "https://tiles.openaerialmap.org/6a875323510aa7ee517f4081/0/6a875323510aa7ee517f4082/{z}/{x}/{y}",
+  "attribution": "North Metro Fire Rescue District via OpenAerialMap",
+  "license": "CC-BY 4.0",
+  "title": "Talon Ridge Middle School",
+  "role": "points",
+  "date": "2026-08-20"
+}

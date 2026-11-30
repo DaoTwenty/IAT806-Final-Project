@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>City Score</title>
+  <link rel="stylesheet" href="city.css">
+</head>
+<body>
+  <canvas id="view"></canvas>
+
+  <header id="title">
+    <h1>City Score</h1>
+    <p id="place">&nbsp;</p>
+  </header>
+
+  <div id="legend">
+    <span><i class="sw street"></i>streets · rhythm</span>
+    <span><i class="dot melody"></i>cars · melody</span>
+    <span><i class="dot bass"></i>trucks · bass</span>
+    <span><i class="dot color"></i>other · colour</span>
+    <span><i class="dot contour"></i>parks, trees · contour</span>
+  </div>
+
+  <canvas id="roll"></canvas>
+
+  <nav id="bar">
+    <button id="play" class="play" aria-label="Play" title="Play / stop (space)"><svg viewBox="0 0 24 24"><path id="playIcon" d="M7 5v14l12-7z"/></svg></button>
+    <div class="group" id="cities"></div>
+    <div class="group" id="styles"></div>
+    <div class="group" id="scanners"></div>
+    <div class="group" id="version" hidden></div>
+    <div class="group toggles">
+      <button data-toggle="streets" class="on">Streets</button>
+      <button data-toggle="objects" class="on">Objects</button>
+      <button data-toggle="regions" class="on">Regions</button>
+      <button data-toggle="roll" class="on">Roll</button>
+    </div>
+    <button id="editBtn" class="edit" title="Add objects to the map or notes to the roll, then paint them in">Edit</button>
+    <p id="info"></p>
+  </nav>
+
+  <section id="editPanel" hidden>
+    <h2>Edit the map</h2>
+    <p class="about">Pick an object and click the map, or click the roll to add a note: it becomes an object where the
+      scanner would play it. Paint draws them into the image, the detector looks again, and the music follows.</p>
+    <div class="row">
+      <span class="lbl">Add</span>
+      <div class="group" id="kinds"></div>
+      
+    </div>
+    <div class="row">
+      <span class="spacer"></span>
+      <button id="clearEdits" class="ghost">Clear</button>
+      <button id="resetEdits" class="ghost">Reset map</button>
+      <button id="paintBtn" class="primary">Paint</button>
+    </div>
+    <p id="editStatus"></p>
+  </section>
+
+  <p id="credit"></p>
+  <script type="module" src="js/city-page.js"></script>
+</body>
+</html>

@@ -1,0 +1,416 @@
+{
+ "image": "santa_marta_stadium.png",
+ "width": 4945,
+ "height": 1800,
+ "model": "yolo11s-obb.pt",
+ "params": {
+  "conf": 0.05,
+  "tile": 1024,
+  "imgsz": 1024,
+  "overlap": 0.2
+ },
+ "points": [
+  {
+   "cls": "plane",
+   "conf": 0.081,
+   "x": 0.009,
+   "y": 0.4446
+  },
+  {
+   "cls": "swimming pool",
+   "conf": 0.084,
+   "x": 0.0195,
+   "y": 0.5248
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.137,
+   "x": 0.0757,
+   "y": 0.2333
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.535,
+   "x": 0.1007,
+   "y": 0.1383
+  },
+  {
+   "cls": "swimming pool",
+   "conf": 0.831,
+   "x": 0.105,
+   "y": 0.4792
+  },
+  {
+   "cls": "swimming pool",
+   "conf": 0.544,
+   "x": 0.112,
+   "y": 0.4387
+  },
+  {
+   "cls": "swimming pool",
+   "conf": 0.606,
+   "x": 0.1132,
+   "y": 0.4243
+  },
+  {
+   "cls": "swimming pool",
+   "conf": 0.155,
+   "x": 0.1183,
+   "y": 0.3749
+  },
+  {
+   "cls": "swimming pool",
+   "conf": 0.071,
+   "x": 0.1256,
+   "y": 0.3409
+  },
+  {
+   "cls": "swimming pool",
+   "conf": 0.74,
+   "x": 0.1284,
+   "y": 0.5212
+  },
+  {
+   "cls": "swimming pool",
+   "conf": 0.243,
+   "x": 0.1666,
+   "y": 0.7535
+  },
+  {
+   "cls": "swimming pool",
+   "conf": 0.36,
+   "x": 0.1667,
+   "y": 0.7821
+  },
+  {
+   "cls": "swimming pool",
+   "conf": 0.517,
+   "x": 0.1672,
+   "y": 0.1049
+  },
+  {
+   "cls": "swimming pool",
+   "conf": 0.334,
+   "x": 0.1676,
+   "y": 0.0922
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.108,
+   "x": 0.2063,
+   "y": 0.4837
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.47,
+   "x": 0.3034,
+   "y": 0.5315
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.376,
+   "x": 0.3053,
+   "y": 0.4874
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.065,
+   "x": 0.3055,
+   "y": 0.46
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.1,
+   "x": 0.3063,
+   "y": 0.4202
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.158,
+   "x": 0.3876,
+   "y": 0.3534
+  },
+  {
+   "cls": "large vehicle",
+   "conf": 0.598,
+   "x": 0.3887,
+   "y": 0.3218
+  },
+  {
+   "cls": "large vehicle",
+   "conf": 0.256,
+   "x": 0.3916,
+   "y": 0.3343
+  },
+  {
+   "cls": "large vehicle",
+   "conf": 0.052,
+   "x": 0.4066,
+   "y": 0.4115
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.807,
+   "x": 0.4107,
+   "y": 0.4513
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.725,
+   "x": 0.4108,
+   "y": 0.4667
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.736,
+   "x": 0.4115,
+   "y": 0.4387
+  },
+  {
+   "cls": "large vehicle",
+   "conf": 0.063,
+   "x": 0.4117,
+   "y": 0.2957
+  },
+  {
+   "cls": "large vehicle",
+   "conf": 0.545,
+   "x": 0.4119,
+   "y": 0.3138
+  },
+  {
+   "cls": "large vehicle",
+   "conf": 0.127,
+   "x": 0.416,
+   "y": 0.3845
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.206,
+   "x": 0.416,
+   "y": 0.3846
+  },
+  {
+   "cls": "large vehicle",
+   "conf": 0.192,
+   "x": 0.4167,
+   "y": 0.3717
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.1,
+   "x": 0.4188,
+   "y": 0.3555
+  },
+  {
+   "cls": "large vehicle",
+   "conf": 0.195,
+   "x": 0.4189,
+   "y": 0.355
+  },
+  {
+   "cls": "large vehicle",
+   "conf": 0.527,
+   "x": 0.4256,
+   "y": 0.389
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.2,
+   "x": 0.5298,
+   "y": 0.8637
+  },
+  {
+   "cls": "large vehicle",
+   "conf": 0.141,
+   "x": 0.53,
+   "y": 0.8642
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.126,
+   "x": 0.5361,
+   "y": 0.4129
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.078,
+   "x": 0.5602,
+   "y": 0.6308
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.074,
+   "x": 0.5606,
+   "y": 0.6056
+  },
+  {
+   "cls": "tennis court",
+   "conf": 0.934,
+   "x": 0.5999,
+   "y": 0.8708
+  },
+  {
+   "cls": "tennis court",
+   "conf": 0.487,
+   "x": 0.6115,
+   "y": 0.4368
+  },
+  {
+   "cls": "tennis court",
+   "conf": 0.933,
+   "x": 0.6143,
+   "y": 0.687
+  },
+  {
+   "cls": "tennis court",
+   "conf": 0.406,
+   "x": 0.6249,
+   "y": 0.4377
+  },
+  {
+   "cls": "tennis court",
+   "conf": 0.928,
+   "x": 0.6358,
+   "y": 0.875
+  },
+  {
+   "cls": "soccer ball field",
+   "conf": 0.359,
+   "x": 0.6934,
+   "y": 0.7607
+  },
+  {
+   "cls": "soccer ball field",
+   "conf": 0.388,
+   "x": 0.6937,
+   "y": 0.6797
+  },
+  {
+   "cls": "soccer ball field",
+   "conf": 0.432,
+   "x": 0.6967,
+   "y": 0.5463
+  },
+  {
+   "cls": "soccer ball field",
+   "conf": 0.563,
+   "x": 0.7376,
+   "y": 0.7374
+  },
+  {
+   "cls": "soccer ball field",
+   "conf": 0.28,
+   "x": 0.7409,
+   "y": 0.5512
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.181,
+   "x": 0.8538,
+   "y": 0.5938
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.73,
+   "x": 0.8567,
+   "y": 0.568
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.441,
+   "x": 0.8614,
+   "y": 0.9167
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.161,
+   "x": 0.8621,
+   "y": 0.7515
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.558,
+   "x": 0.8657,
+   "y": 0.86
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.098,
+   "x": 0.8746,
+   "y": 0.5726
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.768,
+   "x": 0.8753,
+   "y": 0.5472
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.548,
+   "x": 0.876,
+   "y": 0.5255
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.152,
+   "x": 0.8819,
+   "y": 0.8223
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.636,
+   "x": 0.8973,
+   "y": 0.6154
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.382,
+   "x": 0.9096,
+   "y": 0.597
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.637,
+   "x": 0.9175,
+   "y": 0.5955
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.07,
+   "x": 0.9284,
+   "y": 0.5305
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.172,
+   "x": 0.9286,
+   "y": 0.5768
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.786,
+   "x": 0.9298,
+   "y": 0.594
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.063,
+   "x": 0.9304,
+   "y": 0.4746
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.803,
+   "x": 0.9551,
+   "y": 0.6166
+  },
+  {
+   "cls": "small vehicle",
+   "conf": 0.206,
+   "x": 0.9747,
+   "y": 0.6323
+  }
+ ]
+}

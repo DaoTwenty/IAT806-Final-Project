@@ -1,0 +1,20 @@
+{
+  "image": "hatirjheel_lake.png",
+  "width": 2977,
+  "height": 2994,
+  "bbox": [
+    90.408019,
+    23.75633,
+    90.416006,
+    23.763681
+  ],
+  "zoom": 19,
+  "metres_per_px": 0.2733,
+  "tiles": "154/156",
+  "source": "https://tiles.openaerialmap.org/6aa12cc6c0980283f7857e64/0/6aa12cc6c0980283f7857e65/{z}/{x}/{y}",
+  "attribution": "GPAD via OpenAerialMap",
+  "license": "CC-BY 4.0",
+  "title": "hatirjheel_partial",
+  "role": "both",
+  "date": "2026-09-09"
+}

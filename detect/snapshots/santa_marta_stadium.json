@@ -1,0 +1,20 @@
+{
+  "image": "santa_marta_stadium.png",
+  "width": 4945,
+  "height": 1800,
+  "bbox": [
+    -74.197666,
+    11.238702,
+    -74.191035,
+    11.241069
+  ],
+  "zoom": 20,
+  "metres_per_px": 0.1464,
+  "tiles": "160/160",
+  "source": "https://tiles.openaerialmap.org/6a9ee5c14a556f7ea37517ec/0/6a9ee5c14a556f7ea37517ed/{z}/{x}/{y}",
+  "attribution": "HOT via OpenAerialMap",
+  "license": "CC-BY 4.0",
+  "title": "Estadio Santa Marta",
+  "role": "points",
+  "date": "2026-08-28"
+}
