@@ -222,3 +222,232 @@ Decisions: inpainting runs on the **laptop** (nino has 3 GB free; not touched); 
   loads data + paints there. Safari blocks https → http://localhost, so it uses the localhost URL.
 - Site: `deploy/site.sh` copies the static demo into the course site (iat806 repo),
   `projects/iat-806/final-project-midpoint/` (write-up, how to use, run instructions).
+
+## 2026-12-02 — v2: a world map in p5.js (data layer done)
+
+- Restarted in p5.js (`v2/`, instance mode, ES modules, no build step). Car detection dropped: the
+  music will come from land cover and OSM, which work at 10 m and cover the whole world.
+- Map: own Web Mercator tile engine (`view.js`, `tiles.js`): drag, wheel/pinch zoom, double-click,
+  parent tiles while loading, view in the URL (`#zoom/lat/lon`).
+- Sources, all open, global and readable from a page (checked CORS for each):
+  - Imagery: EOX Sentinel-2 cloudless 2024 (CC BY-NC-SA). 2016/2020–2025 also exist; kept 2024.
+  - ESA WorldCover 2021 v200 via Planetary Computer mosaic tiles (raw class values, zoom 6+). The
+    official Terrascope WMS/WMTS did not answer; the S3 COGs have no CORS. PC search ids stop working
+    after a few minutes → re-register every 2 min and on 410.
+  - Impact Observatory / Esri 10 m land cover via ImageServer `exportImage` (raw values,
+    `rasterFunction: None`, year 2024).
+  - OSM via OpenFreeMap vector tiles (OpenMapTiles schema): every layer — areas, roads by class,
+    rail, ferries, waterways, boundaries, places, POIs, peaks, house numbers; names drawn on the map.
+- One shared palette by meaning, so overlaid sources can be compared; fill/outline, opacity and
+  per-class toggles per source.
+- Inspector (click): imagery RGB; ESA class + Sentinel-1/-2 observation counts + % cloudy
+  (`/point`, `input_quality`); Esri class for every year 2017–2025 (`getSamples`); every OSM feature
+  at the point with all properties.
+- Next: turn the data into music (symbolic notes, continuous controls, category → synthesis choices).
+
+## 2026-12-02 — v2: sweeps and map → musical data (visual only)
+
+- Output will be MIDI notes + CC and/or OSC to Max or Ableton; for now nothing is sent, the data is
+  only shown (the old `bridge/osc_bridge.py` WebSocket → OSC can be reused later).
+- Sweeps (`sweeps.js`): Linear (any angle; covers the view), Orbit (angle = time, radius = pitch),
+  Journey (follow a road/river/railway picked on the map; OSM pieces joined across tiles by name;
+  time = distance along it, pitch = left/right of it). Linear/Orbit follow the view (re-read
+  ~0.5 s after it stops moving); Journey stays on its path.
+- `sampler.js` reads every source on a T × P grid (default 64 steps × 24 rows): imagery RGB, ESA and
+  Esri class, OSM area (+ building height), OSM lines through the cell, the most important OSM point.
+  Lines and points are filtered by the cell size like a map's zoom levels (at ~600 m cells only
+  major roads, rail, rivers, big places) — without it Paris at zoom 12 gave ~40,000 line notes.
+- `music.js` — the user's four groups: per pitch over time (grids; notes: land melodies = top edge of
+  each land kind, line crossings → GM drums per kind of line merged per row, points → notes with
+  velocity from rank), all pitches over time (curves → CC 20+: land shares, brightness, saturation,
+  greenness, diversity, edges, densities of roads/rail/rivers, building height, points, ESA = Esri),
+  per pitch stationary (profiles per row, chord = row where each main land is strongest), global
+  (scale from the most common land, root from longitude, tempo from road cells, place, peak, ...).
+- Score window (`score.js`, second p5 sketch): piano roll with a chosen data grid behind the notes,
+  note names + profiles in the margin, chord marks, curves with value at the playhead and CC number,
+  and a side list: state, what sounds now (pitch, channel, velocity, source), global values. Notes
+  sounding now are also drawn on the map with names.
+
+## 2026-12-02 — v2: global values → OSC → Max drone
+
+- Sweep/score set aside ("Sweep (draft)" button); the default bottom window is now **Global**: one
+  value per view, from a 48 × 32 read of the visible map + point queries at the centre.
+- 33 data values in 0-1 (`js/global.js` DATA): land shares (mean of ESA/Esri/OSM, ticks per source),
+  image (brightness, contrast, saturation, greenness, warmth), pattern (diversity, fragmentation,
+  dominance, ESA = Esri), streets & places (roads, major roads, rail, rivers, buildings, height,
+  points, highest peak), where (latitude, |latitude|, longitude, zoom, size of view), data
+  (Sentinel-2 looks, cloudiness at the centre; Esri land change 2017–2025 at 5 points).
+- 8 drone controls by plain formulas (DRONE) + key (root from longitude, mode from the most common
+  land), chord (root, fifth, third and colour tone), tempo (roads). Bars show the value and the range
+  seen so far.
+- `serve.py` replaces `python3 -m http.server`: serves the page and turns POST /osc into OSC UDP
+  (standard library; the old bridge needed packages not installed here). Sends /map/* and /drone/*
+  after every read and every 3 s. Checked with a UDP listener: 45 addresses arrive.
+- `max/make_drone.py` (maxpylang) → `max/city_drone.maxpat` for Max 8: udpreceive 9000 → route;
+  4 voices of paired detuned saws (upper two = richness), lores~ cutoff from brightness² with an
+  LFO (movement), filtered noise (air), a bell once a bar (tempo, pulse), 4-tap feedback delay
+  through onepole~ (reverb), ezdac~. maxpylang rejects `expr` and gives `tapout~` one outlet, so
+  plain * / + boxes and four single taps. Not yet listened to in Max.
+- More than a drone (same patch, `make_drone.py`): six new controls from the map — swells
+  (water, trees, diversity), foley (roads, points, land change), rhythm (roads, rail), sparkle
+  (brightness, snow, water), echo (rivers, water), grit (built-up, major roads, clouds). Layers:
+  chord swells an octave up (tri~ → svf~ opening with the envelope, auto-pan) at random times;
+  abstract rhythm at the tempo — glass ticks (noise bursts through reson~ on chord notes, by chance
+  per 16th), a wooden pluck every 3rd 16th (sine + inharmonic partial, 3 against 4), a band-passed
+  breath each bar — into a ping-pong echo (dotted 8th / dotted quarter); foley — falling-sine
+  droplets and band-passed noise whooshes at random times and pan, high glints on chord notes,
+  crackle (noise thresholded with >~), ring modulation of the drone at a wandering low frequency.
+  Random timers are delay → random → delay loops, faster when the control is high. tanh~ before the
+  master. 385 boxes; checked with maxpylang and a UDP listener, not yet listened to in Max.
+- Rhythm was inaudible (narrow reson~ noise ticks, plucks at ~4 % level). Replaced with loud one-shot
+  transients on a 16-step grid at the tempo: knock (falling sine 650–950 → 240 Hz + click, steps
+  0 6 10), tick (9 ms band-passed noise 5.5–8.5 kHz, 8ths), rustle (high-passed noise, any 16th by
+  chance), tink (two inharmonic sines ~2–2.5 kHz, steps 3 11), glass (chord note ×4 + ×2.76
+  partial, step 14). Each hit by chance (rhythm raises it), random pitch and pan; one-shot level =
+  0.35 + 0.65 × rhythm so it is always audible. Breath and ping-pong echo kept.
+
+## 2026-12-02 — v2: fluid updates + five soundscapes
+
+- Fluidity. Before: one read ~450 ms after the view stopped, waiting for tiles and 6 network point
+  queries, one OSC burst, 2 s glides in Max. Now (`live.js`): read ~12×/s from loaded data only
+  (`readGrid`, parents stand in for missing tiles, missing ones are requested), point queries in the
+  background after 0.5 s rest, exponential smoothing (τ 250 ms) every frame, bars ~20×/s, OSC ~30×/s
+  with only changed values (+ all every 2 s), hysteresis on key / mode / octave. Max glides 80 ms.
+- Read cost 103 ms → 6–19 ms (page 10 → 47–61 fps; 60 fps while dragging): OSM areas rasterised once
+  per tile (128², exact scanline fill, even-odd) instead of point-in-polygon per cell; lines and
+  points indexed per tile, padding and scale with only what matters at that scale, and per segment.
+- Sound. All places sounded alike because every layer played everywhere. Now five scenes,
+  weights from the land (ocean = water + ½ wetland; forest = trees + ½ grass + ½ wetland; meadow =
+  crops + ½ grass; desert = bare + snow; city = built + ½ roads), raised to 1.6 and normalised →
+  /scene/*. Paris city 0.92, Sahara desert 0.90, Amazon forest 0.98, Kansas meadow 0.89.
+  Patch rebuilt (`make_drone.py`, 880 boxes): ocean (surf from squared slow waves on pink noise,
+  sub, whale glides, droplets), forest (gusting leaf wind, three-chirp bird calls, marimba),
+  meadow (crickets, breeze), desert/ice (wandering resonant howl, sand grains, beating dune hum,
+  long bells, glints), city (rumble + 60/120/180 Hz hum, Doppler-like car passes across the stereo,
+  train clacks from /map/rail, crackle, ring mod, the one-shot rhythm — now only in the city — and a
+  pump on the drone); drone quieter in ocean and desert; swells only in nature scenes.
+
+## 2026-12-02 — v2: much faster map, altitude, a continuous soundscape, audio controls
+
+- Map speed (profiled in headless Chrome): the big stalls (1–2.4 s) were GPU read-backs —
+  `getImageData` on drawn tiles (6.4 s per load+drag). Now pixels are read once on a CPU canvas
+  (`readPixels`): class tiles keep their numbers and are coloured with `putImageData`; imagery keeps a
+  64 × 64 sample. OSM decoding moved to two Web Workers (`osm-worker.js`, `osm-schema.js`), which
+  also build the area grid and label list; tiles are drawn with plain canvas paths within a 6 ms
+  per-frame budget (deferred first draw); overlays load one zoom coarser (bias −1, drawn at 512 px:
+  ¼ of the downloads); stale downloads are aborted; a ring around the view is prefetched when idle;
+  the map redraws only when something changed; hover lookups ≤ 12/s; reads adapt to their cost.
+  Draw ≈ 1 ms median while dragging. (Headless Chrome here capped all frames at 30 fps today.)
+- Altitude: AWS Terrain Tiles (Terrarium, open, CORS) as a layer (tint or contour lines) and data:
+  altitude, highest point, relief, steepness, ocean depth. Shown in the inspector.
+- Line and point densities are scaled by cell size, so roads don't read as "city" when zoomed out.
+- Continuous soundscape (`soundscape.js`) instead of five scene weights: 13 axes (wet, green, urban,
+  open, height, rugged, cold, warm, wind, energy, depth, light, scale) blended from ~40 values; 34
+  layer levels as formulas over the axes (/layer/*); 14 controls; mode by a weighted vote. Biomes
+  emerge: Alps → horn, howl, bells, glints; Amazon → birds, cicadas; Paris → rumble, highway,
+  rhythm, pump; Sahara → sand, dune, howl; Greenland → howl, glints, aurora. Presets are points in
+  axis space (solo) and "sounds like" = nearest presets.
+- Sound panel: solo a biome preset, a trim per axis, tempo ×, event density, response, mix levels.
+  Transport in the Global bar: Play / Stop (space), volume, mute, freeze.
+- Max (`make_drone.py`, 1515 boxes): mix buses (drone, swells, ambience, events, rhythm, texture,
+  weather) × /mix/*, reverb × /mix/reverb, master × volume × play (0.4 s fade), tape wobble; new
+  layers: rain + thunder (cloudiness), mountain horn with canyon echo, aurora, cicadas, babbling
+  stream, crowd murmur, highway wash, tower comb resonance, glitch stutters; every layer's level
+  from /layer/<name>.
+
+## 2026-12-02 — v2: notes from the map (OSC + MIDI)
+
+- `notes.js` (clean rules, replacing the messy sweep notes): a linear or orbit sweep over the
+  visible map, 32 steps × 14 rows in the soundscape's key and mode. A note starts when the playhead
+  ENTERS something: melody = the top boundary between kinds of land (new note when it moves, held,
+  re-struck after 8 steps), bass = the lowest boundary on 8ths, arp = places / peaks / POIs entering
+  (≤ 2 per step, velocity by rank), hits = roads / rail / rivers / boundaries entering the column
+  (a feature counts once, not per row: a diagonal road is one hit; ≤ 2 kinds per step).
+- `sequencer.js`: own 4 ms clock at the soundscape tempo (16ths), re-plans with readGrid when the
+  view / data / key changes; sends /note/melody|bass|arp (pitch vel ms), /note/perc (sound vel),
+  /note/step; optional Web MIDI out (channels 1, 2, 3, 10) with exact note-offs; draws the sweep
+  and sounding notes on its own overlay canvas (the map stays lazily drawn).
+- Notes column (`notes-view.js`): on/off, sweep, rhythm source (map crossings / random / both),
+  MIDI output, live piano roll. Paris: 126 ms steps, busy; Amazon: 236 ms, sparse.
+- Max: melody (sine ↔ saw by urban axis, glass partial by cold, through the drone's filter), bass,
+  bell arp with dotted-8th echo, seven map-triggered hits, all on a new `notes` bus (/mix/notes);
+  /rhythm/source starts or stops the random patterns; makenote → noteout 1/2/3 (noteout boxes
+  added to the JSON since maxpylang doesn't know noteout). 1689 boxes.
+- "Bad piano": Max's noteout boxes with no port chosen go to macOS's built-in GM synth (piano), which
+  plays even with Max's audio off. Now: MIDI out from Max is gated (/midi/max, "Also MIDI from Max" on
+  the page, off by default); the patch starts Max's audio itself (loadbang → "; dsp start"); note
+  voices made to sit over the ambient — melody a soft triangle/sine lead (70 ms attack, 1.4 s release,
+  vibrato, more reverb, quieter), warmer quieter bass, softer longer bells, hits at half level, notes
+  bus 0.7 by default; melody on 8ths, arp ≤ 1 per step.
+- Max console "times~: outlet_add: already in table": to_out() connected a mono signal (L is R) to
+  its reverb send twice (11 cords). Now once, and the build drops any duplicate cord.
+
+## 2026-12-07 — The sound moves into the page (Pd + WebPd), and a sound atlas
+
+- Why: Max isn't free, and the professor may not have it. The engine is now a vanilla Pure Data patch,
+  compiled to JavaScript by WebPd, so the page makes the sound itself: no install, no Max.
+- `pd/make_city.py` (+ `blocks.py`, `instruments.py`) writes `city-engine.pd` and `city.pd` (the same
+  engine for desktop Pd, OSC on UDP 9000). Build: `python3 make_city.py`, then in `pd/web`:
+  `npm i --ignore-scripts`, `node build.mjs` → `audio/city-worklet.js`.
+- WebPd's own output ran at 0.27× real time. `compile.mjs` splits it into one loop per section, lets
+  silent sections sleep and replaces a few objects (osc~, phasor~, vcf~, delays, line~, vline~).
+- Dropped: MIDI out from the patch (the page has Web MIDI). The Max patch still works with "Send OSC"
+  ticked, for the first 34 layers.
+- 42 new layers (76 in all): bronze, strings, voices, signals, machines, animals, harbour. Microtonal
+  scales, effects: underwater, radio, crush, drift, chop, echo, shimmer. Levels set by measurement
+  (`measure.mjs` → `gains.txt`), not by ear yet.
+- Map: a Palette menu (`palettes.js`) chooses which instruments play; the map still sets the levels.
+- `catalogue.html` (Sound atlas): 183 scenes from `js/scenes.js`, played live; blend, drift, effects.
+  `pd/web/atlas.mjs` renders them offline for the spectrograms and the loudness trim.
+- Rare sounds (gongs, wolves, horn…) also play about a second after their layer comes up.
+- Calmer (it was too chaotic): palettes now merge instead of stacking. `palettes.js` keeps a share per
+  palette (they add up to 100 %): follow the map (cities → machines, deserts → signals, cold or high →
+  voices, warm wet or steep → ritual, fields → old radio, open water → submerged), glide to one palette
+  (Merge time), or your own mix. "Everything at once" is gone.
+- `focus.js`: "Layers at once" (6 by default): the strongest beds, one pulse and a few events; the rest
+  fade out. Map hits and arp keep to the 8ths when few layers may play. Vancouver: 40 layers → 6.
+- One clock: every rhythm in the patch had its own metro and slipped after tempo changes. Now they all
+  follow `step`, from the page's sequencer when it runs; its notes carry a time (80 ms ahead), so no wobble.
+- Crackle −10 dB. `serve.py --tailscale`: HTTPS on the tailnet address (`tailscale serve` keeps no
+  config on this laptop).
+- The catalogue was only a listening check and is finished: no link from the map any more (files kept).
+  The map is the project.
+- Bug: the page's messages never reached the engine (`e.data.at` exists on every array), so it stayed on its
+  opening coast preset. Fixed, and checked on the real output: mute, stop, notes, palettes, places.
+- Air slider (`focus.js`, 0.65): one long tone at a time, long sounds quieter and coming and going with
+  rests, less reverb, gentler filter sweeps.
+- Acid line out of the map (it clashed with the notes); cities get `works`: dragged metal and far knocks,
+  no pitch. Dub, heartbeat and neon lower. Layers at once 4, Air 0.75, every layer rests now and then;
+  melody and bass move on the beat, hits and arp take turns (with fewer than 6 layers).
+- Notes 6 dB quieter and shorter. Noise sounds (wind, surf, rain, traffic, insects) 10 dB down, silent about
+  half the time, and the ambience and weather buses low-passed at 2.2 kHz: it was constant white noise.
+- That was too empty: Layers at once 8, Air 0.4; the tone and the pulse only dip instead of resting, events never rest.
+- Notes rebuilt: one visible shape = one note (`shapes.js`, `notes.js`): patches of land cover that are whole on
+  screen and stand out in the imagery (buildings up close); outlined on the map, lit while they sound. A soft
+  instrument per kind of land. Big roads, rivers and rail: a hit at the middle of the visible stretch.
+- `distance.js`: animals and street sounds only from about zoom 9 in, surf, forests and traffic from about zoom 6;
+  from space: drones, voices, signals. Dry 'grass' in red or brown imagery counts as bare (the Outback is a desert).
+- Groups with instruments +6 dB, noise sounds lowered to match.
+
+## 2026-12-07 — Look: weather and light
+
+Direction: an ambient, abstract exploration of geography as a musical space. Less interface, more land.
+- `menus.js`: Map layers and Sound can each be hidden, or everything (H, "Only the map"; small screens start so).
+- `clouds.js`: drifting clouds over tiles that have not loaded (and beyond the poles); they part as the land arrives.
+- `light.js`: the sweep is a soft band of light; a shape glows in its kind's colour and sends out a ring when it
+  sounds; light runs along roads and rivers. Waiting shapes show only a faint edge.
+- Natural imagery by default (land-cover colours off), slightly muted; quieter colours and menus. Draft sweep button hidden.
+
+## 2026-12-07 — Notes from what you can really see
+
+- Measured how much each kind of map feature differs from its surroundings in the satellite image (12 places, 3
+  zooms; some tiles failed to load). Rock, sand, ice, ponds, runways and city parks often stand out. National parks (10%), town
+  labels, peaks and railways (0-4%) do not. So no note comes from a label alone: `visible.js` checks each one.
+- `eyes.js` / `eyes-worker.js`: reads the image itself, in a worker, for circles (pivot-irrigated fields, Hough
+  transform) and clean patches of one colour (fields, salt pans).
+- `paths.js`: roads and rivers as continuous paths. Each is a phrase that follows its path, so a road that climbs
+  on the screen climbs in pitch; a ring road splits into two voices that part and meet. Also coasts and the edges
+  of snow, forest and desert. No roads below zoom 8.5: they cannot be seen.
+- Cities from zoom 3.5 to 10.5: the built-up outline around each city's point. Runways and bridges are bells.
+- Loop: 16 bars instead of 4 (8 to 64 in the Notes column). Five notes of the scale, none a semitone apart.
+- `light.js`: nothing is outlined; things glow, blurred, only while they sound. City and river names appear too.

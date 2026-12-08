@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Map to music</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.11.3/lib/p5.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <div id="map"></div>
+
+  <aside id="panel"></aside>
+  <aside id="inspector" class="hidden"></aside>
+
+  <section id="globalWin"></section>
+  <button id="toSweep" class="modeBtn" title="The sweep and score (draft, set aside for now)">Sweep (draft)</button>
+
+  <section id="scoreWin">
+    <button id="toGlobal" class="modeBtn inBar" title="Back to the global values">← Global</button>
+    <div id="scoreBar"></div>
+    <div id="scoreBody">
+      <div id="scoreCanvas"></div>
+      <div id="scoreInfo"></div>
+    </div>
+  </section>
+
+  <p id="status"></p>
+  <p id="credit">
+    Imagery: <a href="https://s2maps.eu">Sentinel-2 cloudless 2024</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2024), CC BY-NC-SA 4.0 ·
+    <a href="https://esa-worldcover.org">ESA WorldCover 2021</a> © ESA WorldCover project, CC BY 4.0, via Microsoft Planetary Computer ·
+    10 m land cover © Impact Observatory, Microsoft, Esri, CC BY 4.0 ·
+    © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, tiles by <a href="https://openfreemap.org">OpenFreeMap</a>
+  </p>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "type": "module",
+  "description": "Compiles city-engine.pd for the web page with WebPd",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "webpd": "1.0.0-alpha.14"
+  }
+}

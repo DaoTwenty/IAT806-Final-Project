@@ -12,3 +12,5 @@ deploy/inpaint-server/hf/
 # large snapshot images: rebuilt by detect/refetch.py (run-local.sh does it)
 detect/snapshots/*.png
 detect/snapshots/*.jpg
+# installed by npm (v2/pd/web/package.json)
+node_modules/

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sound atlas</title>
+  <link rel="stylesheet" href="catalogue.css">
+  <script type="module" src="js/catalogue.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Sound atlas</h1>
+      <p>Click a plate and it starts to play. Click another and the first one turns into it. Each picture is the spectrogram of its sound: time runs to the right, low notes at the bottom. Nothing is a recording, so it never plays the same way twice.</p>
+    </div>
+    <nav id="nav" aria-label="Series"></nav>
+  </header>
+  <main id="list"></main>
+
+  <section id="player" aria-label="Player">
+    <canvas id="scope" aria-hidden="true"></canvas>
+    <div class="now">
+      <b id="title">Nothing playing</b>
+      <span id="line">Pick a plate, or let it drift.</span>
+    </div>
+    <div class="keys">
+      <button id="stop" disabled>Stop</button>
+      <button id="drift" title="Wander from scene to scene by itself">Drift</button>
+      <a id="onMap" hidden>See it on the map</a>
+    </div>
+    <label class="blend"><span id="from">Previous</span><input id="blend" type="range" min="0" max="1" step="0.01" value="1" disabled aria-label="Blend between the previous scene and this one"><span>This one</span></label>
+    <div id="fx" class="fx"></div>
+  </section>
+</body>
+</html>
