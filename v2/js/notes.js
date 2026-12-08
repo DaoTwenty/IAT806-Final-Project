@@ -51,7 +51,7 @@ export function makeNotes({ shapes, paths }, sc, sweep, focus = 8, T = 256) {
     if (i < 0) continue;
     left--;
     const p = row(v);
-    add({ stream: s.kind, t: i, p, pitch: pitch(p, s.share > 0.03 ? 36 : 48), vel: Math.round(56 + Math.min(40, s.contrast * 0.7)), dur: Math.max(4, Math.min(32, Math.round(span * T))), loops: s.loops, name: s.name || '' });
+    add({ stream: s.kind, t: i, p, pitch: pitch(p, s.share > 0.03 ? 36 : 48), vel: Math.round(56 + Math.min(40, s.contrast * 0.7)), dur: Math.max(4, Math.min(32, Math.round(span * T))), loops: s.loops, name: s.name || '', src: s });
   }
 
   const playing = new Uint8Array(T);    // phrases at each step: three at most
@@ -67,7 +67,7 @@ export function makeNotes({ shapes, paths }, sc, sweep, focus = 8, T = 256) {
     ph.forEach(add);
     phrases++;
   }
-  return { T, P, steps, notes, count: notes.length, phrases };
+  return { T, P, steps, notes, count: notes.length, phrases, pitch: (p) => pitch(p, 48) };
 
   function phrase(l) {
     // each point's height, and its time without jumps around the circle
@@ -91,7 +91,7 @@ export function makeNotes({ shapes, paths }, sc, sweep, focus = 8, T = 256) {
       const p = last && Math.abs(v * P - last.p - 0.5) < 0.65 ? last.p : row(v);
       if (last && p === last.p && step - last.start < HOLD[l.kind]) continue;
       close(step, k);
-      last = { stream: l.kind, start: step, t: ((step % T) + T) % T, p, k, pitch: pitch(p, 48), vel: out.length ? 54 + (step % 16 === 0 ? 10 : 0) : 72, dur: grid, name: out.length || l.kind !== 'flow' ? '' : l.name };
+      last = { stream: l.kind, line: l, start: step, t: ((step % T) + T) % T, p, k, pitch: pitch(p, 48), vel: out.length ? 54 + (step % 16 === 0 ? 10 : 0) : 72, dur: grid, name: out.length || l.kind !== 'flow' ? '' : l.name };
       out.push(last);
     }
     close(Math.ceil(stop / grid) * grid, path.length - 1);

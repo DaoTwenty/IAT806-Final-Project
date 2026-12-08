@@ -223,3 +223,16 @@ body.bare #dock.asleep { opacity: 0; }
 /* the old sweep-and-score draft is set aside */
 #toSweep { display: none; }
 @media (max-width: 700px) { body:not(.bare) #credit, body:not(.bare) #status { display: none; } .gbar { flex-wrap: wrap; gap: 8px 12px; } .transport button { white-space: nowrap; } .gplace, .gosc, .gsend, .gbar .greset, .gstatus { display: none; } }
+
+/* the note editor (compose.js) */
+#composeWin { display: none; position: fixed; left: 0; right: 0; bottom: 0; height: 216px; flex-direction: column; background: rgba(17, 23, 30, 0.7); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); }
+body.mode-global.show-notes #composeWin { display: flex; }
+body.mode-global.show-notes { --score: 216px; }
+.cbar { display: flex; align-items: center; gap: 8px; padding: 8px 16px; font-size: 13px; }
+.csay { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cbar button { all: unset; cursor: pointer; padding: 3px 11px; border-radius: 12px; background: rgba(255, 255, 255, 0.09); font-size: 12px; white-space: nowrap; }
+.cbar button:hover { background: rgba(255, 255, 255, 0.16); }
+.cbar button:focus-visible { outline: 2px solid var(--accent); }
+.cbar button:disabled { opacity: 0.35; cursor: default; }
+.croll { flex: 1; min-height: 0; width: 100%; display: block; touch-action: none; }
+@media (max-width: 700px) { .cbar { flex-wrap: wrap; } .csay { flex-basis: 100%; white-space: normal; } }

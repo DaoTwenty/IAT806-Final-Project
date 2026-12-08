@@ -8,6 +8,8 @@ const look = ([r, g, b]) => [0.3 * r + 0.59 * g + 0.11 * b, r - g, (r + g) / 2 -
 const far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 const mean = (l) => { const m = [0, 0, 0]; for (const v of l) for (let i = 0; i < 3; i++) m[i] += v[i] / l.length; return m; };
 
+export const lookFar = { look, far, mean };
+
 // color(x, y) -> [r, g, b] or null, world units; px: one pixel.
 // A closed outline: what is just inside against what is just outside, all the way round.
 // -> how clearly it stands out, 0-1 (0: it does not), and its contrast
@@ -22,10 +24,10 @@ export function shapeStands(loop, color, px, soft = false) {
     const nx = -(q[1] - p[1]) / d * side, ny = (q[0] - p[0]) / d * side, mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2, a = color(mx + nx, my + ny), b = color(mx - nx, my - ny);
     if (a && b) { A.push(look(a)); B.push(look(b)); }
   }
-  if (A.length < 4) return { stands: 0, contrast: 0 };
+  if (A.length < 4) return { stands: 0, contrast: 0, inside: [0, 0, 0], outside: [0, 0, 0] };
   const a = mean(A), b = mean(B), contrast = far(a, b), rough = Math.sqrt(B.reduce((s, v) => s + far(v, b) ** 2, 0) / B.length);
   const round = A.filter((v, i) => far(v, B[i]) > 12).length / A.length;        // how much of the edge can be seen
-  return { contrast, stands: contrast < (soft ? 10 : 13) || contrast < rough * 0.4 || round < (soft ? 0.45 : 0.6) ? 0 : Math.min(1, contrast / 45) * round };
+  return { contrast, inside: a, outside: b, stands: contrast < (soft ? 10 : 13) || contrast < rough * 0.4 || round < (soft ? 0.45 : 0.6) ? 0 : Math.min(1, contrast / 45) * round };
 }
 
 // A line: a ribbon unlike both its sides (a road, a river), or an edge between two sides (a coast).

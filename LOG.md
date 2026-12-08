@@ -451,3 +451,13 @@ Direction: an ambient, abstract exploration of geography as a musical space. Les
 - Cities from zoom 3.5 to 10.5: the built-up outline around each city's point. Runways and bridges are bells.
 - Loop: 16 bars instead of 4 (8 to 64 in the Notes column). Five notes of the scale, none a semitone apart.
 - `light.js`: nothing is outlined; things glow, blurred, only while they sound. City and river names appear too.
+
+## Notes change the map (2026-12-07)
+- New "Edit notes" window (`v2/js/compose.js`): a strip as wide as the map, each note under the thing that plays it. Click = a note, drag sideways = a longer one, draw a line = a phrase, Delete = take it off the map.
+- Adding (`transplant.js`): the land there and the nearby notes choose the kind of thing. A real one is copied, tinted and softly blended. It comes from the view, or from a library of 174 real things (`library.js`) whose surroundings look most alike. It only stays if the map's own visibility test can see it. Roads and rivers are drawn, not copied.
+- Deleting (`erase.js`, `erase-worker.js`): MI-GAN fills the hole in the browser (about 33 MB, downloaded once; on the processor, 4-5 s per picture here). Compared with Moebius (1.24 GB, about 2 minutes) and LaMa (37 MB, left a ghost). Examples in `experiments/note-to-map/`.
+- Changes stay in place on the map and are kept in the browser (`edits.js`). Undo and "Restore the map".
+- Tested in headless Chrome: added things play at the asked time and height; undo, reload, erasing a field, a road and a river work.
+- Rough: an erased river leaves some smudges and uncovers other notes; coasts can't be erased; adding needs the linear sweep; the MI-GAN file used is labelled GPL-3.0.
+- Fix: deleting could sit on "Erasing…" while a second, silent download ran. Now processor only, every step shows its progress, and it gives up after a minute without news. Coasts and land edges say they can't be erased; an erased island becomes sea.
+- **Continue** (`melody.js`, `melody-worker.js`): ImprovRNN from Magenta.js (6 MB, in the browser, on the processor) goes on from your notes, or from the map's own, over the map's root chord. The answer is snapped to the map's rows, four times slower than the model writes, and each note becomes a thing on the map. One undo takes back the whole answer. Chosen as the quickest; MIDI-GPT `yellow_small` (82 MB, about 21 MB in 8-bit) is the next candidate.

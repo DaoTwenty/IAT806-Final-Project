@@ -24,6 +24,8 @@ import { buildNotesView } from './notes-view.js';
 import { DATA } from './tiles.js';
 import { makeClouds } from './clouds.js';
 import { makeMenus } from './menus.js';
+import { makeCompose } from './compose.js';
+import { drawEdits } from './edits.js';
 import { buildGlobalView } from './global-view.js';
 
 const START = [-123.12, 49.26, 10];   // Vancouver
@@ -43,7 +45,7 @@ new p5((p) => {
   let step = 0, lastMs = 0;
   const infoCache = {};
   // global mode
-  let clouds, menus, globalView, live, seq, notesView, toggleSound = () => {};
+  let clouds, menus, compose, globalView, live, seq, notesView, toggleSound = () => {};
   // lazy drawing: the last frame's key, and whether a control changed since
   let lastDrawKey = '', uiDirty = true;
   let lastPick = 0;
@@ -83,6 +85,7 @@ new p5((p) => {
     document.getElementById('toGlobal').addEventListener('click', () => setMode('global'));
     setMode(settings.mode);
     clouds = makeClouds(layers.imagery);
+    compose = makeCompose(layers, seq, () => view);
     menus = makeMenus(() => { inspector.close(); uiDirty = true; });
     lastMs = p.millis();
   };
@@ -105,7 +108,7 @@ new p5((p) => {
     uiDirty = false;
     if (redraw) {
       p.background(126, 138, 150);      // cloud grey; the clouds themselves are drawn over it (clouds.js)
-      if (layers.imagery.on) layers.imagery.draw(view);
+      if (layers.imagery.on) { layers.imagery.draw(view); drawEdits(p.drawingContext, view.cx - p.width / 2 / view.scale, view.cy - p.height / 2 / view.scale, view.scale, p.width, p.height); }
       for (const L of layers.regions) if (L.on) L.draw(view);
       const osm = layers.regions.find((L) => L.drawLabels);
       if (osm && osm.on) osm.drawLabels();
@@ -125,7 +128,8 @@ new p5((p) => {
       live.tick(p.millis(), view, mapFrame(), vkey);
       // notes from the map: re-plan if needed, then draw the sweep over the map and the roll
       seq.update(view, mapFrame(), live.soundscape);
-      seq.draw(view, p.width, p.height);
+      seq.draw(view, p.width, p.height, compose.glowing);
+      compose.draw();
       notesView.draw();
     }
 
@@ -204,7 +208,7 @@ new p5((p) => {
   }
 
   function bottomHeight() {
-    return document.getElementById(settings.mode === 'global' ? 'globalWin' : 'scoreWin')?.offsetHeight || 0;
+    return (document.getElementById(settings.mode === 'global' ? 'globalWin' : 'scoreWin')?.offsetHeight || 0) + (document.getElementById('composeWin')?.offsetHeight || 0);
   }
 
   function setMode(mode) {

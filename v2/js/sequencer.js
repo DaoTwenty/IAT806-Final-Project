@@ -62,6 +62,10 @@ export function makeSequencer(layers, options, send) {
   return {
     get plan() { return st.plan; },
     get step() { return st.step; },
+    get sweep() { return st.sweep; },
+    get seen() { return st.seen; },
+    get sc() { return st.sc; },
+    pitch: (p) => st.plan.pitch(p),
     get recent() { return st.recent; },
     get outputs() { return st.outputs; },
 
@@ -93,7 +97,7 @@ export function makeSequencer(layers, options, send) {
           st.sweep = o.sweep === 'orbit' ? new OrbitSweep(open) : new LinearSweep(open, 0);
           Object.assign(st.sweep, { w: open.w, h: open.h });
           const t0 = performance.now();
-          st.plan = makeNotes(findShapes(layers, view, open), sc, st.sweep, options.focus, (o.bars || 16) * 16);
+          st.plan = makeNotes(st.seen = findShapes(layers, view, open), sc, st.sweep, options.focus, (o.bars || 16) * 16);
           st.plan.ms = performance.now() - t0;
         }
       }
@@ -101,13 +105,13 @@ export function makeSequencer(layers, options, send) {
     },
 
     // the sweep and the notes sounding now, over the map
-    draw(view, w, h) {
+    draw(view, w, h, also = []) {
       if (!o.on || !st.plan) return;
       const T = st.plan.T;
       if (overlay.width !== w || overlay.height !== h) { overlay.width = w; overlay.height = h; }
       // the light moves smoothly between the steps, and arrives with the sound (80 ms after the clock)
       const stepMs = 60000 / Math.max(30, st.sc?.tempo || 60) / 4, t = (st.step - Math.max(0, Math.min(1.5, (st.next + 80 - performance.now()) / stepMs))) / T;
-      drawLight(ctx, view, w, h, st.sweep, ((t % 1) + 1) % 1, st.recent);
+      drawLight(ctx, view, w, h, st.sweep, ((t % 1) + 1) % 1, [...st.recent, ...also.map((note) => ({ note, at: performance.now() - 700, durMs: 3000 }))]);
     },
   };
 }

@@ -1,6 +1,9 @@
 // Clouds over the parts of the map that have not loaded yet (and beyond the poles). They part when the
 // land below arrives, drift slowly, and move with the map. Drawn by a small shader, only while needed.
 
+// small clouds over places where the map is changing: { at: [x, y], r } in world units, on, c: how thick now
+export const puffs = [];
+
 const VERT = 'attribute vec2 p; void main() { gl_Position = vec4(p, 0.0, 1.0); }';
 const FRAG = `precision highp float;
 uniform sampler2D mask; uniform vec2 size, shift; uniform float time;
@@ -74,6 +77,8 @@ export function makeClouds(imagery) {
       for (const k of cover.keys()) if (!keys.has(k)) cover.delete(k);
       const top = (0 - view.cy) * view.scale + h / 2, bottom = top + view.scale;
       if (top > 0 || bottom < h) most = 1;
+      for (const q of puffs) { q.c += ((q.on ? 1 : 0) - q.c) * (1 - (1 - fade) ** (q.on ? 2.2 : 1.1)); if (q.c > 0.02) most = 1; }
+      for (let i = puffs.length - 1; i >= 0; i--) if (!puffs[i].on && puffs[i].c < 0.02) puffs.splice(i, 1);
       if (most === 0) { if (!clear) { canvas.style.display = 'none'; clear = true; } return; }
       if (clear) { canvas.style.display = ''; clear = false; }
 
@@ -84,6 +89,7 @@ export function makeClouds(imagery) {
       m.fillRect(0, 0, small.width, small.height);
       m.globalCompositeOperation = 'lighten';
       for (const t of tiles) if (t.c) { const v = Math.round(t.c * 255), r = 60 * t.c; m.fillStyle = `rgb(${v},${v},${v})`; m.fillRect((t.sx - r) / S, (t.sy - r) / S, (t.size + 2 * r) / S, (t.size + 2 * r) / S); }
+      for (const q of puffs) { const v = Math.round(q.c * 255), x = (q.at[0] - view.cx - Math.round(q.at[0] - view.cx)) * view.scale + w / 2, y = (q.at[1] - view.cy) * view.scale + h / 2; m.fillStyle = `rgb(${v},${v},${v})`; m.beginPath(); m.arc(x / S, y / S, (q.r * view.scale * 1.15 + 45) / S, 0, 7); m.fill(); }
       m.fillStyle = '#fff';
       if (top > 0) m.fillRect(0, 0, small.width, (top + over) / S);
       if (bottom < h) m.fillRect(0, (bottom - over) / S, small.width, small.height);

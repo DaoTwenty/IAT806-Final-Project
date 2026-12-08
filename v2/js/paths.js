@@ -35,18 +35,18 @@ export function osmLines(tiles, view, frame) {
 // the longest and clearest lines, a mix of kinds; stands(line) -> how clearly it can be seen, 0-1
 export function choose(lines, view, frame, stands, most = 10) {
   const px = 1 / view.scale, need = 0.22 * Math.min(frame.w, frame.h), taken = [], count = {};
-  const found = lines.filter((l) => l.length > need).sort((a, b) => b.length - a.length).slice(0, 70);
-  for (const l of found) { l.path = even(l.path, l.length, 5 * px); l.worth = stands(l) * Math.min(l.length, frame.w); }
+  const found = lines.filter((l) => l.edit || l.length > need).sort((a, b) => !!b.edit - !!a.edit || b.length - a.length).slice(0, 70);
+  for (const l of found) { l.path = even(l.path, l.length, 5 * px); l.worth = stands(l) * Math.min(l.length, frame.w) * (l.edit ? 1000 : 1); }
   const rank = (p) => p.worth * (p.kind === 'flow' ? 1.4 : 1) / (1 + 0.35 * (count[p.kind] || 0));
   const left = found.filter((l) => l.worth > 0);
   while (taken.length < most && left.length) {
     left.sort((a, b) => rank(b) - rank(a));
     const p = left.shift(), beside = p.path.filter((a, i) => i % 5 === 0 && taken.some((q) => q.path.some((b) => Math.abs(a[0] - b[0]) < BESIDE * px && Math.abs(a[1] - b[1]) < BESIDE * px))).length;
-    if (beside > p.path.length / 5 * 0.4) continue;
+    if (!p.edit && beside > p.path.length / 5 * 0.4) continue;
     taken.push(p);
     count[p.kind] = (count[p.kind] || 0) + 1;
   }
-  return taken.flatMap((p) => turns(p, need * 0.6));
+  return taken.flatMap((p) => (p.edit ? [p] : turns({ ...p, whole: p.path }, need * 0.6)));
 }
 
 // the light only moves one way, so a line that turns back (a ring road, a bend in a river) becomes two voices or
@@ -79,7 +79,7 @@ function cut(line, [x0, y0, x1, y1], out) {
   end();
 }
 
-const size = (l) => { let s = 0; for (let i = 1; i < l.length; i++) s += Math.hypot(l[i][0] - l[i - 1][0], l[i][1] - l[i - 1][1]); return s; };
+export const size = (l) => { let s = 0; for (let i = 1; i < l.length; i++) s += Math.hypot(l[i][0] - l[i - 1][0], l[i][1] - l[i - 1][1]); return s; };
 
 // join pieces end to end, longest first: [{ path, length }]
 function join(parts, px) {

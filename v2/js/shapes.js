@@ -10,16 +10,18 @@
 // A shape must be whole on screen (one cut off by the edge or hidden by a panel is background), neither tiny nor
 // most of the view, and not a tangle. And everything must be clearly visible in the image (visible.js).
 
-import { osmLines, choose, even } from './paths.js';
+import { osmLines, choose, even, size as lineLength } from './paths.js';
 import { shapeStands, lineStands } from './visible.js';
 import { seenIn } from './eyes.js';
+import { edits, over } from './edits.js';
 
 const CELL = 8;                       // pixels
 const MIN_CELLS = 14, MAX_SHARE = 0.3, MIN_COMPACT = 0.09;
 const KINDS = ['', 'water', 'trees', 'fields', 'town', 'bare', 'snow'];
 const KIND = { water: 1, wetland: 1, mangrove: 1, trees: 2, shrub: 3, grass: 3, moss: 3, crops: 3, park: 3, built: 4, aeroway: 4, bare: 5, snow: 6 };
 
-// frame: the visible part of the map (world units); returns { shapes, paths }
+// frame: the visible part of the map (world units); returns { shapes, paths }, and to ask about
+// any place: land(x, y) -> its kind, color(x, y) -> [r, g, b]
 export function findShapes(layers, view, frame) {
   const [esa, esri, osm] = layers.regions;
   const W = Math.max(8, Math.round(frame.w * view.scale / CELL)), H = Math.max(8, Math.round(frame.h * view.scale / CELL));
@@ -32,7 +34,7 @@ export function findShapes(layers, view, frame) {
     const b = y < 0 || y >= 1 ? null : readImage(x, y);
     if (!b) return null;
     const i = (Math.min(b.e.pixH - 1, Math.floor(b.v * b.e.pixH)) * b.e.pixW + Math.min(b.e.pixW - 1, Math.floor(b.u * b.e.pixW))) * 4;
-    return [b.e.pix[i], b.e.pix[i + 1], b.e.pix[i + 2]];
+    return over([b.e.pix[i], b.e.pix[i + 1], b.e.pix[i + 2]], x, y);
   };
 
   // the kind of land and the colour of each cell
@@ -44,6 +46,16 @@ export function findShapes(layers, view, frame) {
       const a = readLand(x, y);
       if (a) grid[k] = code.get(a.e.cls[Math.min(a.e.h - 1, Math.floor(a.v * a.e.h)) * a.e.w + Math.min(a.e.w - 1, Math.floor(a.u * a.e.w))]) || 0;
       if (close && grid[k] === 4) grid[k] = 0;            // up close the buildings are the shapes, not the town
+    }
+  }
+  // an erased island is sea
+  for (const e of edits) {
+    if (e.type !== 'erase' || !e.island) continue;
+    const k = Math.round(e.loop[0][0] - frame.cx), q = e.loop.map(([x, y]) => [(x - k - x0) / sx, (y - y0) / sy]), xs = q.map((p) => p[0]), ys = q.map((p) => p[1]);
+    for (let r = Math.max(0, Math.floor(Math.min(...ys)) - 1); r < Math.min(H, Math.max(...ys) + 1); r++) for (let c = Math.max(0, Math.floor(Math.min(...xs)) - 1); c < Math.min(W, Math.max(...xs) + 1); c++) {
+      let on = false, near = false;
+      for (let i = 0, j = q.length - 1; i < q.length; j = i++) { if ((q[i][1] > r + 0.5) !== (q[j][1] > r + 0.5) && c + 0.5 < (q[j][0] - q[i][0]) * (r + 0.5 - q[i][1]) / (q[j][1] - q[i][1]) + q[i][0]) on = !on; if (Math.hypot(q[i][0] - c - 0.5, q[i][1] - r - 0.5) < 1.5) near = true; }
+      if (on || near) grid[r * W + c] = 1;
     }
   }
   grid = clean(grid, W, H);
@@ -79,7 +91,7 @@ export function findShapes(layers, view, frame) {
     const loops = outline(seen, id, W, H, l, r, t, b).map((loop) => loop.map(([cx, cy]) => [x0 + cx * sx, y0 + cy * sy]));
     if (!loops.length) continue;
     for (const k of cells) whole[k] = 1;
-    found.push({ kind: KINDS[count.indexOf(Math.max(...count))] || 'bare', share: n / (W * H), compact, x: (mx / n + 0.5) / W, y: (my / n + 0.5) / H, left: l / W, right: (r + 1) / W, top: t / H, bottom: (b + 1) / H, loops });
+    found.push({ kind: KINDS[count.indexOf(Math.max(...count))] || 'bare', share: n / (W * H), compact, x: (mx / n + 0.5) / W, y: (my / n + 0.5) / H, left: l / W, right: (r + 1) / W, top: t / H, bottom: (b + 1) / H, loops, island: first });
   }
   }
 
@@ -109,10 +121,17 @@ export function findShapes(layers, view, frame) {
     return { kind, share: Math.abs(area) / frame.w / frame.h, compact, exact: true, left, right, top, bottom, x: (left + right) / 2, y: (top + bottom) / 2, loops: [loop], out: left < 0.004 || top < 0.004 || right > 0.996 || bottom > 0.996 };
   }
 
+  // what was erased is no longer there; what was added is (edits.js)
+  const near = (pts) => { const k = Math.round(pts[0][0] - frame.cx); return k ? pts.map(([x, y]) => [x - k, y]) : pts; };
+  const gone = edits.filter((e) => e.type === 'erase' && e.loop).map((e) => boxed('', near(e.loop), 1)), room = (a) => (a.right - a.left) * (a.bottom - a.top);
+  const meet = (a, b) => Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
+  if (gone.length) found.splice(0, found.length, ...found.filter((s) => !gone.some((g) => meet(s, g) > 0.8 * room(s) || meet(s, g) > 0.45 * Math.max(room(s), room(g)))));
+  for (const e of edits) if (e.type === 'add' && e.loop) { const s = boxed(e.kind, near(e.loop), 0.9); if (s.share < MAX_SHARE && (s.right - s.left) * frame.w > 14 * px) found.push({ ...s, island: e.island, city: e.city, edit: e.id }); }
+
   // keep what can be seen, the clearest first, once
   for (const s of found) {
     const { stands, contrast } = s.out ? { stands: 0, contrast: 0 } : s.known || shapeStands(s.loops.reduce((a, b) => (b.length > a.length ? b : a)), color, px, s.city);
-    Object.assign(s, { contrast, score: stands * (0.35 + Math.min(1, Math.sqrt(s.share) * 6)) * (0.5 + Math.min(1, s.compact)) * (s.city ? 2 : s.kind === 'circle' ? 1.4 : s.exact ? 1.15 : 1) });
+    Object.assign(s, { contrast, score: stands * (0.35 + Math.min(1, Math.sqrt(s.share) * 6)) * (0.5 + Math.min(1, s.compact)) * (s.edit ? 99 : s.city ? 2 : s.kind === 'circle' ? 1.4 : s.exact ? 1.15 : 1) });
   }
   const shapes = [], cover = (a, b) => { const w = Math.min(a.right, b.right) - Math.max(a.left, b.left), h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top); return w > 0 && h > 0 ? w * h / Math.max((a.right - a.left) * (a.bottom - a.top), (b.right - b.left) * (b.bottom - b.top)) : 0; };
   // (each further one of a kind counts a little less, so a view full of circles still has its lake)
@@ -127,9 +146,15 @@ export function findShapes(layers, view, frame) {
     count[s.kind] = (count[s.kind] || 0) + 1;
   }
 
-  const lines = [...osmLines(feats, view, frame), ...edges(grid, whole, W, H).map((e) => ({ ...e, path: e.path.map(([cx, cy]) => [x0 + cx * sx, y0 + cy * sy]), length: e.cells * sx }))];
-  const paths = choose(lines, view, frame, (l) => lineStands(l.path, color, px, l.edge, l.kind === 'road'));
-  return { shapes, paths };
+  const near2 = (p, q, d) => Math.abs(p[0] - q[0]) < d && Math.abs(p[1] - q[1]) < d, wiped = edits.filter((e) => e.type === 'erase' && e.path).map((e) => ({ pts: near(e.path), d: Math.max(10 * px, e.width) }));
+  const left2 = (l) => l.edge || !wiped.length || l.path.filter((p) => wiped.some((w) => w.pts.some((q) => near2(p, q, w.d)))).length < l.path.length * 0.5;
+  const own = edits.filter((e) => e.type === 'add' && e.path).map((e) => ({ kind: e.kind, name: '', path: near(e.path), edit: e.id, length: lineLength(e.path) }));
+  const inside = (l) => l.path.every(([x, y]) => x >= x0 && y >= y0 && x <= x0 + frame.w && y <= y0 + frame.h);
+  const lines = [...own.filter(inside), ...osmLines(feats, view, frame), ...edges(grid, whole, W, H).map((e) => ({ ...e, path: e.path.map(([cx, cy]) => [x0 + cx * sx, y0 + cy * sy]), length: e.cells * sx }))];
+  if (wiped.length) for (const l of lines) if (!l.edit && !l.edge) l.path = even(l.path, l.length, 5 * px);
+  const paths = choose(lines.filter((l) => l.edit || left2(l)), view, frame, (l) => lineStands(l.path, color, px, l.edge, l.kind === 'road'));
+  const landAt = (x, y) => KINDS[grid[Math.floor((y - y0) / sy) * W + Math.floor((x - x0) / sx)]] || '';
+  return { shapes, paths, land: landAt, color };
 }
 
 // (x, y) -> the loaded tile there (or a coarser one) and the place in it; missing tiles are asked for
