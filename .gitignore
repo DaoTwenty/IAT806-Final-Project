@@ -14,3 +14,5 @@ detect/snapshots/*.png
 detect/snapshots/*.jpg
 # installed by npm (v2/pd/web/package.json)
 node_modules/
+# final demo video and stills: large binaries, posted to YouTube/the course site instead of git
+video/
