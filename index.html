@@ -1,10 +1,25 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <title>City Score</title>
-  <meta http-equiv="refresh" content="0; url=web/city.html">
-  <style>body { background: #07090e; color: #e9eef5; font: 14px system-ui, sans-serif; padding: 40px; } a { color: #4fc8ff; }</style>
-</head>
-<body><a href="web/city.html">City Score →</a></body>
+  <head>
+    <meta charset="UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.11.3/lib/p5.min.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Map to Music</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <script src="ui/map.js"></script>
+    <script src="ui/places.js"></script>
+    <script src="ui/app.js"></script>
+    <script src="ui/playhead.js"></script>
+    <script src="ui/glow.js"></script>
+    <script src="ui/hud.js"></script>
+    <script src="ui/pulse.js"></script>
+    <script src="ui/hit.js"></script>
+    <!-- the engine is a module: this makes Engine a global, before p5 calls setup() -->
+    <script type="module">
+      import { Engine } from './engine/index.js';
+      window.Engine = Engine;
+    </script>
+  </body>
 </html>

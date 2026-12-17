@@ -1,18 +1,5 @@
 .DS_Store
 __pycache__/
 *.pyc
-.venv/
-# leftovers from earlier browser test runs
-chrome-prof/
-web/js/**/compose_*.png
-web/js/compose_*.png
-# downloaded models (fetched again automatically)
-detect/weights/hf/
-deploy/inpaint-server/hf/
-# large snapshot images: rebuilt by detect/refetch.py (run-local.sh does it)
-detect/snapshots/*.png
-detect/snapshots/*.jpg
-# installed by npm (v2/pd/web/package.json)
-node_modules/
 # final demo video and stills: large binaries, posted to YouTube/the course site instead of git
 video/
